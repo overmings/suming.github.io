@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>蓝医保·长期医疗险（20年保证续保）</title>
+<style>
+  :root{
+    --teal:#0E9594; --teal-d:#0B7A79; --teal-l:#E6F7F6;
+    --blue:#2D7FF9; --blue-l:#EAF2FF;
+    --ink:#1F2A37; --muted:#6B7280; --line:#ECEFF3;
+    --bg:#F4F7FA; --card:#FFFFFF; --warn:#E5484D; --warn-l:#FDECEC;
+    --gold:#E0A53B; --gold-l:#FFF6E6;
+    --shadow:0 6px 20px rgba(16,40,60,.08);
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#DFE6EC; color:var(--ink);
+    display:flex; justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 手机外框，桌面预览更像真机 */
+  .phone{
+    width:100%; max-width:430px; height:100vh; height:100dvh;
+    background:var(--bg); position:relative; overflow:hidden;
+    display:flex; flex-direction:column;
+    box-shadow:0 0 0 1px rgba(0,0,0,.04);
+  }
+
+  /* 顶部进度条 + 圆点 */
+  .topbar{
+    position:absolute; top:0; left:0; right:0; z-index:30;
+    padding:calc(env(safe-area-inset-top) + 10px) 16px 8px;
+    background:linear-gradient(180deg, rgba(244,247,250,.96), rgba(244,247,250,.0));
+    pointer-events:none;
+  }
+  .dots{display:flex; gap:6px; justify-content:center; align-items:center;}
+  .dots .d{
+    height:6px; border-radius:6px; background:#CBD5E0; flex:0 0 auto; width:14px;
+    transition:all .35s ease; pointer-events:auto; cursor:pointer;
+  }
+  .dots .d.on{width:26px; background:var(--teal);}
+  .brand{
+    text-align:center; font-size:12px; color:var(--muted); margin-bottom:6px; letter-spacing:.5px;
+    pointer-events:none;
+  }
+
+  /* 滑动轨道 */
+  .track{
+    flex:1 1 auto; display:flex; overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .track::-webkit-scrollbar{display:none;}
+  .screen{
+    min-width:100%; width:100%; height:100%;
+    scroll-snap-align:start; scroll-snap-stop:always;
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+    padding:calc(env(safe-area-inset-top) + 64px) 18px calc(env(safe-area-inset-bottom) + 86px);
+  }
+  .screen::-webkit-scrollbar{width:0;}
+
+  /* 通用卡片 */
+  .card{
+    background:var(--card); border-radius:var(--r); padding:16px; margin-bottom:14px;
+    box-shadow:var(--shadow); border:1px solid var(--line);
+  }
+  .hero{
+    background:linear-gradient(135deg,var(--teal),#16B8A6);
+    color:#fff; border:none; border-radius:24px;
+    padding:26px 22px; box-shadow:0 12px 30px rgba(14,149,148,.28);
+  }
+  .hero .kicker{font-size:13px; opacity:.9; margin:0 0 8px; letter-spacing:1px;}
+  .hero h1{font-size:27px; line-height:1.25; margin:0 0 12px; font-weight:800; letter-spacing:.5px;}
+  .hero .lead{font-size:15.5px; line-height:1.6; opacity:.97; margin:0;}
+  .tag{display:inline-block; background:rgba(255,255,255,.18); color:#fff; font-size:12.5px;
+    padding:5px 11px; border-radius:999px; margin:10px 6px 0 0;}
+
+  h2.sec{font-size:21px; font-weight:800; margin:4px 2px 4px; letter-spacing:.5px;}
+  .sec-sub{font-size:13.5px; color:var(--muted); margin:0 2px 16px; line-height:1.5;}
+  .emoji{font-size:22px; margin-right:8px;}
+
+  /* 阅读路径 chip */
+  .path{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;}
+  .path span{font-size:11.5px; color:#0B7A79; background:rgba(255,255,255,.18);
+    padding:4px 9px; border-radius:999px;}
+
+  /* 可点开卡片 */
+  .acc{background:var(--card); border-radius:var(--r); margin-bottom:12px; box-shadow:var(--shadow);
+    border:1px solid var(--line); overflow:hidden;}
+  .acc > .head{
+    display:flex; align-items:center; padding:15px 16px; cursor:pointer; user-select:none;
+    gap:12px;
+  }
+  .acc .ic{
+    flex:0 0 44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+    font-size:22px; background:var(--teal-l); color:var(--teal-d);
+  }
+  .acc.blue .ic{background:var(--blue-l); color:var(--blue);}
+  .acc.gold .ic{background:var(--gold-l); color:#B5791B;}
+  .acc.warn .ic{background:var(--warn-l); color:var(--warn);}
+  .acc .ht{flex:1; min-width:0;}
+  .acc .ht .t{font-size:16px; font-weight:700; margin:0; line-height:1.3;}
+  .acc .ht .s{font-size:12.5px; color:var(--muted); margin:3px 0 0; line-height:1.4;}
+  .acc .chev{flex:0 0 auto; color:var(--muted); transition:transform .3s ease; font-size:14px;}
+  .acc.open .chev{transform:rotate(180deg);}
+  .acc .body{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .acc.open .body{max-height:900px;}
+  .acc .body .inner{padding:0 16px 16px; font-size:14px; line-height:1.65; color:#374151;}
+  .acc .body .inner ul{margin:6px 0 0; padding-left:18px;}
+  .acc .body .inner li{margin:4px 0;}
+  .pill{display:inline-block; background:var(--teal-l); color:var(--teal-d); font-size:12px;
+    border-radius:8px; padding:3px 8px; margin:3px 4px 0 0; font-weight:600;}
+
+  /* 保额条 */
+  .bars{margin:6px 0 2px;}
+  .bar{display:flex; align-items:center; margin:8px 0;}
+  .bar .lab{flex:0 0 92px; font-size:13px; color:var(--muted);}
+  .bar .track2{flex:1; height:22px; background:var(--line); border-radius:999px; overflow:hidden;}
+  .bar .fill{height:100%; border-radius:999px; display:flex; align-items:center; justify-content:flex-end;
+    padding-right:8px; color:#fff; font-size:12px; font-weight:700;}
+  .f1{background:linear-gradient(90deg,#7FD8D2,var(--teal));}
+  .f2{background:linear-gradient(90deg,#3FA9F5,var(--blue));}
+  .f3{background:linear-gradient(90deg,#F2C879,var(--gold));}
+
+  /* 时间轴 */
+  .timeline{position:relative; padding:6px 0 6px 22px; margin:8px 0;}
+  .timeline:before{content:""; position:absolute; left:7px; top:6px; bottom:6px; width:3px;
+    background:linear-gradient(180deg,var(--teal),var(--blue)); border-radius:3px;}
+  .ti{position:relative; margin:0 0 16px;}
+  .ti:before{content:""; position:absolute; left:-19px; top:4px; width:13px; height:13px; border-radius:50%;
+    background:#fff; border:3px solid var(--teal);}
+  .ti .ty{font-size:14.5px; font-weight:700;}
+  .ti .td{font-size:13px; color:var(--muted); margin-top:2px; line-height:1.5;}
+
+  /* 三阶段 tab */
+  .tabs{display:flex; gap:8px; margin:2px 0 14px;}
+  .tabs .tb{flex:1; text-align:center; padding:11px 4px; border-radius:14px; background:#fff;
+    border:1px solid var(--line); font-size:14px; font-weight:700; color:var(--muted); cursor:pointer;
+    box-shadow:var(--shadow);}
+  .tabs .tb.on{background:linear-gradient(135deg,var(--teal),#16B8A6); color:#fff; border-color:transparent;}
+  .stage{display:none;}
+  .stage.on{display:block;}
+
+  /* 适合/不适合 两列 */
+  .two{display:flex; gap:12px;}
+  .two .col{flex:1; border-radius:var(--r); padding:14px; box-shadow:var(--shadow);}
+  .col.y{background:#F0FBF8; border:1px solid #C9EFE4;}
+  .col.n{background:var(--warn-l); border:1px solid #F6CFCF;}
+  .col h3{margin:0 0 8px; font-size:15px; display:flex; align-items:center; gap:6px;}
+  .col ul{margin:0; padding-left:16px; font-size:13px; line-height:1.6;}
+  .col li{margin:5px 0;}
+
+  /* 三个理由 */
+  .reason{display:flex; gap:13px; align-items:flex-start; background:#fff; border-radius:var(--r);
+    padding:16px; margin-bottom:12px; box-shadow:var(--shadow); border:1px solid var(--line);}
+  .reason .num{flex:0 0 38px; height:38px; border-radius:12px; background:linear-gradient(135deg,var(--teal),#16B8A6);
+    color:#fff; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center;}
+  .reason .rt{font-size:16px; font-weight:700; margin:0 0 4px;}
+  .reason .rd{font-size:13.5px; color:#374151; line-height:1.6; margin:0;}
+
+  /* 诚实提示框 */
+  .note{background:var(--gold-l); border:1px solid #F3DCAB; border-radius:14px; padding:13px 14px;
+    font-size:13px; line-height:1.6; color:#7A5410; margin:4px 0 14px;}
+  .note b{color:#5E3F08;}
+  .warnbox{background:var(--warn-l); border:1px solid #F6CFCF; border-radius:14px; padding:13px 14px;
+    font-size:13px; line-height:1.6; color:#9B2C2F; margin:4px 0 14px;}
+
+  /* 底部导航 */
+  .nav{position:absolute; left:0; right:0; bottom:0; z-index:30;
+    background:rgba(255,255,255,.96); backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    display:flex; padding:6px 4px calc(env(safe-area-inset-bottom) + 6px);
+    box-shadow:0 -4px 16px rgba(16,40,60,.06);}
+  .nav .ni{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:3px; padding:4px 0; cursor:pointer; color:var(--muted); min-width:0;}
+  .nav .ni .e{font-size:18px; line-height:1;}
+  .nav .ni .l{font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;}
+  .nav .ni.on{color:var(--teal);}
+  .nav .ni.on .e{transform:translateY(-1px);}
+
+  /* 翻页按钮（封面/末页用） */
+  .pager{display:flex; gap:10px; margin-top:6px;}
+  .pager button{flex:1; border:none; border-radius:14px; padding:14px; font-size:15px; font-weight:700;
+    cursor:pointer; background:var(--teal); color:#fff; box-shadow:0 8px 18px rgba(14,149,148,.25);}
+  .pager button.ghost{background:#fff; color:var(--teal-d); border:1px solid var(--line); box-shadow:none;}
+
+  .cta{display:block; width:100%; border:none; border-radius:16px; padding:16px; font-size:16px;
+    font-weight:800; color:#fff; background:linear-gradient(135deg,#0E9594,#11A7E0);
+    box-shadow:0 10px 24px rgba(14,149,148,.3); cursor:pointer; margin-top:8px;}
+  .src{font-size:11px; color:#9AA5B1; text-align:center; margin:14px 4px 4px; line-height:1.5;}
+  .big-num{font-size:30px; font-weight:800; color:var(--teal-d);}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="topbar">
+    <div class="brand">蓝医保 · 长期医疗险（20年保证续保）</div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="track" id="track">
+
+    <!-- 1. 封面 -->
+    <section class="screen" data-name="封面">
+      <div class="hero">
+        <p class="kicker">太平洋健康险 · 保证续保 20 年</p>
+        <h1>生大病花钱，<br/>它来兜底。<br/>而且 20 年不愁买不到。</h1>
+        <p class="lead">这是一份"百万医疗险"——平时用不上，真遇上住院、癌症这种大额花费，它能帮你报销最高几百万。最关键的是：买完之后连续 20 年都能续，不会因为生过病或产品停售就把你拒之门外。</p>
+        <div>
+          <span class="tag">解决：大病高额花费</span>
+          <span class="tag">适合：想长期有保障的人</span>
+          <span class="tag">65岁以内都能买</span>
+        </div>
+        <div class="path">
+          <span>保障</span><span>›</span><span>续保</span><span>›</span><span>服务</span><span>›</span><span>注意</span><span>›</span><span>适合谁</span><span>›</span><span>理由</span>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <p style="margin:0 0 4px;font-size:14px;color:var(--muted);">一句话看懂：</p>
+        <p style="margin:0;font-size:15px;line-height:1.6;">你先有医保，它做"补充"——医保报完，自己还得掏的大额住院费、特药费，它接着报。保额一年最高 <b>400 万</b>（大病），20 年累计最高 <b>800 万</b>。</p>
+      </div>
+      <div class="pager">
+        <button onclick="go(1)">开始了解 ↓</button>
+      </div>
+    </section>
+
+    <!-- 2. 保什么 -->
+    <section class="screen" data-name="保障">
+      <h2 class="sec">这份保险，保什么？</h2>
+      <p class="sec-sub">点开每张卡片看细节。三类花费都能报，额度看图。</p>
+
+      <div class="card" style="padding:14px 16px;">
+        <div class="bars">
+          <div class="bar"><span class="lab">日常住院</span><div class="track2"><div class="fill f1" style="width:50%">200万</div></div></div>
+          <div class="bar"><span class="lab">大病医疗</span><div class="track2"><div class="fill f2" style="width:100%">400万</div></div></div>
+          <div class="bar"><span class="lab">院外特药</span><div class="track2"><div class="fill f3" style="width:50%">200万</div></div></div>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;color:var(--muted);">保证续保 20 年期间，四类加起来累计最高报销 800 万。</p>
+      </div>
+
+      <div class="acc" id="a1">
+        <div class="head" onclick="toggle('a1')">
+          <div class="ic">🏥</div>
+          <div class="ht"><p class="t">日常住院 / 看病</p><p class="s">一年最高 200 万 · 报销 100%</p></div>
+          <div class="chev">▾</div>
+        </div>
+        <div class="body"><div class="inner">
+          管这些花费：
+          <ul>
+            <li>住院医疗费、门诊手术</li>
+            <li>放化疗、透析等特殊门诊</li>
+            <li>住院前 7 天、出院后 30 天的门急诊</li>
+          </ul>
+          怎么报：每年自己先掏 <b>1 万</b>（免赔额），超过部分——<br/>
+          <span class="pill">经医保结算 → 报 100%</span><span class="pill">没走医保 → 报 60%</span>
+        </div></div>
+      </div>
+
+      <div class="acc blue" id="a2">
+        <div class="head" onclick="toggle('a2')">
+          <div class="ic">🎗️</div>
+          <div class="ht"><p class="t">万一查出大病（如癌症）</p><p class="s">一年最高 400 万 · 0 免赔 · 额外送 1 万</p></div>
+          <div class="chev">▾</div>
+        </div>
+        <div class="body"><div class="inner">
+          条款约定的重大疾病（如恶性肿瘤、心肌梗死等）单独给 <b>400 万</b>额度，<b>没有 1 万免赔</b>，报销比例同上（经医保 100% / 未走医保 60%）。<br/><br/>
+          另外：第一次确诊合同约定的重疾，<b>额外一次性给付 1 万元</b>关爱金（保证续保 20 年内仅 1 次）。
+        </div></div>
+      </div>
+
+      <div class="acc gold" id="a3">
+        <div class="head" onclick="toggle('a3')">
+          <div class="ic">💊</div>
+          <div class="ht"><p class="t">医院外面买的抗癌药</p><p class="s">特药可选 200 万 · 质子重离子 100%</p></div>
+          <div class="chev">▾</div>
+        </div>
+        <div class="body"><div class="inner">
+          <b>院外特药（可选附加）：</b>癌症等需要的靶向药、免疫治疗药，在合同约定的药品清单内（约 160 种，含 2 种 Car-T 细胞疗法），一年最高报 200 万，0 免赔。<br/><br/>
+          <b>质子重离子（一种放疗）：</b>100% 报销，限 <b>上海质子重离子医院</b> 这一家。
+        </div></div>
+      </div>
+
+      <div class="note">
+        ⚠️ <b>老实说一句：</b>这一版不报销"在普通药店自己买的药"（非合同清单的院外购药）。如果特别在意这点，可以单独问我——我们另一款"免健告版"带院外重疾紧急药品责任。
+      </div>
+      <div class="src">数据来源：产品说明书 / 保险条款（太平洋健康险）</div>
+    </section>
+
+    <!-- 3. 续保 -->
+    <section class="screen" data-name="续保">
+      <h2 class="sec">能保多久？20 年。</h2>
+      <p class="sec-sub">这是它和普通"一年期"医疗险最大的不同。</p>
+
+      <div class="card" style="padding:18px 16px;">
+        <div class="timeline">
+          <div class="ti"><div class="ty">第 1 年：你买下它</div><div class="td">合同生效，开始有保障（90 天等待期后正式赔）。</div></div>
+          <div class="ti"><div class="ty">中间：生病理赔过也没关系</div><div class="td">保证续保期内，不会因为健康变差或理赔过就拒绝你续保。</div></div>
+          <div class="ti"><div class="ty">即使产品停售</div><div class="td">保证续保 20 年内，停售也不影响你继续保、继续赔。</div></div>
+          <div class="ti"><div class="ty">第 20 年：满期</div><div class="td">20 年到期后可重新投保，按当时规则走。</div></div>
+        </div>
+      </div>
+
+      <div class="acc" id="a4">
+        <div class="head" onclick="toggle('a4')">
+          <div class="ic">✅</div>
+          <div class="ht"><p class="t">三个"不担心"</p><p class="s">理赔过 / 停售 / 健康变差</p></div>
+          <div class="chev">▾</div>
+        </div>
+        <div class="body"><div class="inner">
+          <ul>
+            <li>生过病、理赔过 → 还能续，不单独加你保费</li>
+            <li>产品以后停售 → 保证续保期内你照样保</li>
+            <li>年龄变老、身体变差 → 不会因此被拒保</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="acc warn" id="a5">
+        <div class="head" onclick="toggle('a5')">
+          <div class="ic">💡</div>
+          <div class="ht"><p class="t">但保费不是一成不变</p><p class="s">"费率可调"长期医疗</p></div>
+          <div class="chev">▾</div>
+        </div>
+        <div class="body"><div class="inner">
+          这是监管允许的"费率可调"产品。满足这些条件才可能涨价：
+          <ul>
+            <li>上市满 <b>3 年</b> 后才可能首次调（本产品 2021 年 10 月上市）</li>
+            <li>每次涨价 <b>最多 30%</b>，且间隔至少 1 年</li>
+            <li>全体同批调整，<b>不针对你个人</b>身体健康情况加价</li>
+            <li>调价前会公示 30 天，你不同意可不再续保</li>
+          </ul>
+          参考：30 岁有医保女性、不选特药、非家庭单，首年约 <b>238 元</b>（官方案例）。
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 4. 服务 -->
+    <section class="screen" data-name="服务">
+      <h2 class="sec">不只是报销，还有人帮你</h2>
+      <p class="sec-sub">25 项健康管理服务，按"看病前 / 中 / 后"三个阶段。点阶段切换。</p>
+
+      <div class="tabs" id="tabs">
+        <div class="tb on" onclick="tab(0)">🩺 就医前</div>
+        <div class="tb" onclick="tab(1)">🚑 就医中</div>
+        <div class="tb" onclick="tab(2)">🌿 康复后</div>
+      </div>
+
+      <div class="stage on" data-stage="0">
+        <p style="font-size:12.5px;color:var(--muted);margin:0 2px 10px;">没生病也能用，日常健康管理。</p>
+        <div class="acc" id="s0"><div class="head" onclick="toggle('s0')"><div class="ic">💬</div><div class="ht"><p class="t">在线 / 视频问诊</p><p class="s">不限次 · 7×24 小时 · 可送药到家</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">家庭医生团队线上答疑，视频问诊每年 99 次。挂号、购药等直接付医院的费用需自理。</div></div></div>
+        <div class="acc" id="s1"><div class="head" onclick="toggle('s1')"><div class="ic">📋</div><div class="ht"><p class="t">体检报告解读</p><p class="s">不限次 · 上传报告即解读</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">把体检报告传上去，医生帮你读懂，仅作建议、不构成诊断。</div></div></div>
+        <div class="acc" id="s2"><div class="head" onclick="toggle('s2')"><div class="ic">🧠</div><div class="ht"><p class="t">健康风险评估 / 心理咨询</p><p class="s">风险评估不限次；心理咨询限家庭单</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">给自己和家人做健康筛查；心理咨询由专业咨询师提供（家庭单不限次），仅建议、不替代诊疗。</div></div></div>
+        <div class="acc" id="s3"><div class="head" onclick="toggle('s3')"><div class="ic">🦷</div><div class="ht"><p class="t">AI 齿科 / 中医调理</p><p class="s">AI齿科限家庭单 1 次；中医不限次</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">家庭单可体验一次口腔健康建档与评估；中医在线问诊不限次，提供调理方案。</div></div></div>
+      </div>
+
+      <div class="stage" data-stage="1">
+        <p style="font-size:12.5px;color:var(--muted);margin:0 2px 10px;">确诊大病或住院时启用（需过等待期，每年度 1 次、不累计）。</p>
+        <div class="acc blue" id="s4"><div class="head" onclick="toggle('s4')"><div class="ic">📞</div><div class="ht"><p class="t">专家预约 / 病房手术预约</p><p class="s">300+ 城市 · 3000+ 医院副主任及以上</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">帮你在公立三甲医院约到副主任及以上专家门诊、病房和手术（不指定具体专家）。每年 1 次。</div></div></div>
+        <div class="acc blue" id="s5"><div class="head" onclick="toggle('s5')"><div class="ic">🔍</div><div class="ht"><p class="t">重疾二次诊疗 / 海外二诊</p><p class="s">拿不准方案时，再找专家看一遍</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">对诊断或治疗方案有疑问，由国内三甲专家（或海外医疗团队）给第二意见。每年 1 次。</div></div></div>
+        <div class="acc blue" id="s6"><div class="head" onclick="toggle('s6')"><div class="ic">🤝</div><div class="ht"><p class="t">重疾就医陪诊</p><p class="s">取号、陪检、缴费协助 · 单次≤4小时</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">有人陪你跑门诊：提醒、排队取号、陪同检查、协助缴费取药。每年 1 次。</div></div></div>
+        <div class="acc blue" id="s7"><div class="head" onclick="toggle('s7')"><div class="ic">💰</div><div class="ht"><p class="t">住院垫付</p><p class="s">不限次 · 专人对接、逐次追加</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">在合作网络医院住院，符合保险责任的，由保险公司先帮你把住院费垫付给医院，出院多退少补——不用自己先掏一大笔押金。</div></div></div>
+      </div>
+
+      <div class="stage" data-stage="2">
+        <p style="font-size:12.5px;color:var(--muted);margin:0 2px 10px;">出院后继续照顾你。</p>
+        <div class="acc gold" id="s8"><div class="head" onclick="toggle('s8')"><div class="ic">🛏️</div><div class="ht"><p class="t">院内护工 / 院后上门护理</p><p class="s">每年各 3 次</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">住院期间有专业护工（单次最长 24 小时）；出院后上门做生活与基础护理（单次≤1 小时）。均需提前约。</div></div></div>
+        <div class="acc gold" id="s9"><div class="head" onclick="toggle('s9')"><div class="ic">🚚</div><div class="ht"><p class="t">特药送药上门</p><p class="s">含慈善赠药指导 · 直付药房</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">在指定药店买特药，可送药到家；符合条件的药品费由公司按约定比例直接付给药房，你不用先垫钱再报销。</div></div></div>
+        <div class="acc gold" id="s10"><div class="head" onclick="toggle('s10')"><div class="ic">🌐</div><div class="ht"><p class="t">全球找药服务</p><p class="s">不限次 · 帮找境内外新特药渠道</p></div><div class="chev">▾</div></div><div class="body"><div class="inner">罹患重疾需特定药品时，协助寻找国内已上市或海南先行区可用的新药渠道（药费、诊疗费等需自理）。</div></div></div>
+      </div>
+
+      <div class="note">
+        📌 重疾类服务（专家预约、陪诊、垫付除外）需"过等待期 + 等待期后首次确诊"，每保单年度限 1 次、不累计；在线问诊保单生效即可用。服务以申请时"太平洋健康险"公众号查到的权益清单为准。
+      </div>
+      <div class="src">数据来源：健康管理服务手册（版本 2023/03/22）</div>
+    </section>
+
+    <!-- 5. 注意 -->
+    <section class="screen" data-name="注意">
+      <h2 class="sec">买之前，先看清这 4 点</h2>
+      <p class="sec-sub">保险不是"啥都管"，这几条最容易踩坑。</p>
+
+      <div class="acc warn" id="w1">
+        <div class="head" onclick="toggle('w1')"><div class="ic">⏳</div><div class="ht"><p class="t">有 90 天等待期</p><p class="s">买完 90 天内生病，不赔</p></div><div class="chev">▾</div></div>
+        <div class="body"><div class="inner">合同生效后 90 天内因疾病产生的费用不赔（意外受伤无等待期）。等待期内记得别做非必要的大检查、别隐瞒。</div></div>
+      </div>
+
+      <div class="acc warn" id="w2">
+        <div class="head" onclick="toggle('w2')"><div class="ic">🚫</div><div class="ht"><p class="t">这些情况不保</p><p class="s">既往症 / 美容 / 生育 / 违法 / 外购药</p></div><div class="chev">▾</div></div>
+        <div class="body"><div class="inner">
+          <ul>
+            <li><b>生效前已经得的病</b>（且你当时就知道的）——不赔</li>
+            <li>整容美容、生孩子相关、违法犯罪、酒驾、战争核污染等</li>
+            <li>普通康复理疗、心理咨询治疗、非处方器械</li>
+            <li><b>合同范围外医院的花费、普通院外自购药</b>——不赔</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="acc warn" id="w3">
+        <div class="head" onclick="toggle('w3')"><div class="ic">🏥</div><div class="ht"><p class="t">医院有限制</p><p class="s">只报二级及以上公立医院普通部</p></div><div class="chev">▾</div></div>
+        <div class="body"><div class="inner">必须去 <b>二级及以上公立医院普通部</b>。特需部、VIP 部、私立医院一般不在范围内；质子重离子仅限 <b>上海那一家</b>医院。</div></div>
+      </div>
+
+      <div class="acc warn" id="w4">
+        <div class="head" onclick="toggle('w4')"><div class="ic">📋</div><div class="ht"><p class="t">理赔要准备这些</p><p class="s">材料不齐会拖慢赔款</p></div><div class="chev">▾</div></div>
+        <div class="body"><div class="inner">
+          <ul>
+            <li>保单 / 保险合同</li>
+            <li>本人身份证明</li>
+            <li>医疗费<b>发票原件</b>、费用清单</li>
+            <li>诊断证明、病历</li>
+            <li>医保结算单（有医保的）</li>
+          </ul>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 6. 适合谁 -->
+    <section class="screen" data-name="人群">
+      <h2 class="sec">适合你吗？</h2>
+      <p class="sec-sub">对号入座，别跟风买。</p>
+      <div class="two">
+        <div class="col y">
+          <h3>✅ 适合</h3>
+          <ul>
+            <li>想要长期稳定保障，不想年年担心续保</li>
+            <li>有医保，但怕大病自费缺口</li>
+            <li>30–50 岁家庭支柱，想给全家兜底</li>
+            <li>想给 65 岁内的父母补充医疗</li>
+            <li>看重力绿通、垫付这类实用服务</li>
+          </ul>
+        </div>
+        <div class="col n">
+          <h3>❌ 不太适合</h3>
+          <ul>
+            <li>想报销普通院外自购药（非清单特药）</li>
+            <li>必须住特需 / VIP / 私立医院</li>
+            <li>已经患重病，或属被免责的既往症</li>
+            <li>只想买理财、分红型产品</li>
+            <li>预算极低、只要最基础兜底</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <p style="margin:0;font-size:14px;line-height:1.6;">💡 <b>投保年龄：</b>出生满 30 天 – 65 周岁。家庭一起买，每人保费立减 5%，还共享 1 万免赔额，更划算。</p>
+      </div>
+    </section>
+
+    <!-- 7. 理由 -->
+    <section class="screen" data-name="理由">
+      <h2 class="sec">为什么值得买？</h2>
+      <p class="sec-sub">三个最实在的理由。</p>
+
+      <div class="reason">
+        <div class="num">1</div>
+        <div><p class="rt">保证续保 20 年，这是底气的来源</p><p class="rd">生过病、理赔过、产品停售——都不影响你继续保。很多一年期医疗险停售就买不到了，它是长期款。</p></div>
+      </div>
+      <div class="reason">
+        <div class="num">2</div>
+        <div><p class="rt">大病保额高，真能兜底</p><p class="rd">住院 200 万 + 大病 400 万 + 特药 200 万（可选），含质子重离子，20 年累计最高 800 万。癌症这种花钱的无底洞，它接得住。</p></div>
+      </div>
+      <div class="reason">
+        <div class="num">3</div>
+        <div><p class="rt">服务实用，真到用时帮大忙</p><p class="rd">专家预约、陪诊、住院垫付、护工、特药直送——生病时有人帮跑腿、帮垫钱，比钱更让人安心。</p></div>
+      </div>
+
+      <div class="note">
+        ⚠️ 提醒：保费可能随年份调整（有严格上限与间隔），且普通院外购药、特需/VIP 不报。买前确认自己能接受这两点。
+      </div>
+    </section>
+
+    <!-- 8. 咨询 -->
+    <section class="screen" data-name="咨询">
+      <div class="hero" style="background:linear-gradient(135deg,#2D7FF9,#0E9594);box-shadow:0 12px 30px rgba(45,127,249,.28);">
+        <p class="kicker">给你一个安心的兜底</p>
+        <h1 style="font-size:23px;">蓝医保 · 长期医疗险<br/>20 年保证续保</h1>
+        <p class="lead" style="font-size:14.5px;">住院 200 万 · 大病 400 万 · 特药 200 万<br/>含质子重离子 · 25 项健康服务</p>
+      </div>
+
+      <div class="warnbox" style="margin-top:16px;">
+        <b>投保前请注意：</b><br/>
+        ① 费率可调，保费非固定；② 不保生效前既往症与合同外院外购药；③ 仅限二级及以上公立医院普通部。具体以条款与保单为准。
+      </div>
+
+      <button class="cta" onclick="alert('可前往「太平洋健康险」微信公众号，或联系您的保险保障顾问 苏茗（明亚保险经纪）进一步咨询，电话 13500007815。')">💬 预约 1 对 1 咨询</button>
+
+      <div class="card" style="margin-top:14px;text-align:center;">
+        <p style="margin:0 0 10px;font-size:12.5px;letter-spacing:3px;color:var(--muted);">您的保险保障顾问</p>
+        <p style="margin:0;font-size:19px;font-weight:800;color:var(--ink);">苏茗 · 明亚保险经纪</p>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;">
+          <p style="margin:0;">📱 电话：13500007815</p>
+          <p style="margin:0;">🪪 执业证号：26050044060580062024001846</p>
+        </div>
+      </div>
+
+      <div class="src">本页所有信息均来自太平洋健康险官方产品说明书、保险条款、健康管理服务手册，未作主观夸大。具体保障以保险合同为准。</div>
+      <div class="pager">
+        <button class="ghost" onclick="go(0)">↺ 回到开头</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="nav" id="nav"></div>
+
+</div>
+
+<script>
+  const track = document.getElementById('track');
+  const screens = Array.from(track.querySelectorAll('.screen'));
+  const navEl = document.getElementById('nav');
+  const dotsEl = document.getElementById('dots');
+  const N = screens.length;
+
+  // 底部导航
+  const navIcons = ['🏠','🛡️','♾️','🤝','⚠️','👤','⭐','💬'];
+  screens.forEach((s,i)=>{
+    const name = s.dataset.name;
+    const b = document.createElement('div');
+    b.className='ni'; b.innerHTML=`<div class="e">${navIcons[i]}</div><div class="l">${name}</div>`;
+    b.onclick=()=>go(i);
+    navEl.appendChild(b);
+    const d=document.createElement('div'); d.className='d'; d.onclick=()=>go(i); dotsEl.appendChild(d);
+  });
+  const navItems = Array.from(navEl.children);
+  const dotItems = Array.from(dotsEl.children);
+
+  function go(i){
+    track.scrollTo({left: i*track.clientWidth, behavior:'smooth'});
+  }
+  // 封面按钮
+  window.go = go;
+
+  let cur=0;
+  function setActive(i){
+    if(i===cur) return;
+    cur=i;
+    navItems.forEach((n,k)=>n.classList.toggle('on',k===i));
+    dotItems.forEach((d,k)=>d.classList.toggle('on',k===i));
+  }
+  track.addEventListener('scroll',()=>{
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    setActive(Math.max(0,Math.min(N-1,i)));
+  },{passive:true});
+
+  // 桌面预览：鼠标滚轮横向滚动
+  track.addEventListener('wheel',(e)=>{
+    if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+      track.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  },{passive:false});
+
+  // 键盘左右
+  window.addEventListener('keydown',(e)=>{
+    if(e.key==='ArrowRight') go(Math.min(N-1,cur+1));
+    if(e.key==='ArrowLeft') go(Math.max(0,cur-1));
+  });
+
+  // 卡片展开
+  function toggle(id){
+    document.getElementById(id).classList.toggle('open');
+  }
+  window.toggle = toggle;
+
+  // 三阶段切换
+  function tab(i){
+    document.querySelectorAll('#tabs .tb').forEach((t,k)=>t.classList.toggle('on',k===i));
+    document.querySelectorAll('.stage').forEach((s,k)=>s.classList.toggle('on',k===i));
+  }
+  window.tab = tab;
+
+  setActive(0);
+</script>
+</body>
+</html>
