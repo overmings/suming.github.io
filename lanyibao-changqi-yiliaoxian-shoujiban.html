@@ -23,8 +23,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans G
   background:#DFE6EC;color:var(--ink);display:flex;justify-content:center;-webkit-font-smoothing:antialiased;}
 .phone{width:100%;max-width:430px;height:100vh;height:100dvh;background:var(--bg);position:relative;overflow:hidden;
   display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(0,0,0,.04);}
-.topbar{position:absolute;top:0;left:0;right:0;z-index:30;padding:calc(env(safe-area-inset-top) + 10px) 16px 8px;
-  background:linear-gradient(180deg,rgba(244,247,250,.97),rgba(244,247,250,0));pointer-events:none;}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:30;
+  background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(16,40,60,.05);
+  padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;pointer-events:auto;}
 .brand{text-align:center;font-size:13px;color:var(--muted);margin-bottom:6px;letter-spacing:1px;pointer-events:none;}
 .dots{display:flex;gap:6px;justify-content:center;align-items:center;}
 .dots .d{height:6px;border-radius:6px;background:#CBD5E0;width:14px;flex:0 0 auto;transition:all .35s ease;pointer-events:auto;cursor:pointer;}
@@ -32,7 +33,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans G
 .track{flex:1 1 auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
 .track::-webkit-scrollbar{display:none;}
 .screen{min-width:100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:calc(env(safe-area-inset-top) + 60px) 18px calc(env(safe-area-inset-bottom) + 88px);}
+  padding:calc(env(safe-area-inset-top) + 82px) 18px calc(env(safe-area-inset-bottom) + 16px);}
 .screen::-webkit-scrollbar{width:0;}
 .card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow-card);border:1px solid var(--line);}
 .hero{background:var(--primary-gradient);color:#fff;border:none;border-radius:24px;padding:28px 22px;box-shadow:var(--shadow-hero);}
@@ -118,21 +119,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans G
 .advisor .at{font-size:13px;letter-spacing:3px;color:var(--muted);margin:0 0 8px;}
 .advisor .an{font-size:20px;font-weight:800;color:var(--ink);margin:0;}
 .advisor .ai{margin-top:12px;font-size:15.5px;line-height:1.7;color:var(--ink-secondary);}
-.nav{position:absolute;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
-  border-top:1px solid var(--line);display:flex;padding:6px 4px calc(env(safe-area-inset-bottom) + 6px);box-shadow:0 -4px 16px rgba(16,40,60,.06);}
-.nav .ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 0;cursor:pointer;color:var(--muted);min-width:0;}
-.nav .ni .e{font-size:19px;line-height:1;}
-.nav .ni .l{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
-.nav .ni.on{color:var(--primary);}
-.nav .ni.on .e{transform:translateY(-1px);}
-.nav .ni.cta{background:var(--primary-gradient);border-radius:999px;color:#fff;max-width:56px;align-self:center;flex:0 0 auto;margin:0 6px;padding:10px 0;}
+.nav{display:flex;gap:4px;}
+.nav .ni{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:9px 3px;cursor:pointer;color:var(--muted);
+  border-radius:10px;font-size:12px;font-weight:600;line-height:1;min-width:0;transition:background .2s,color .2s;}
+.nav .ni .e{font-size:16px;line-height:1;}
+.nav .ni .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.nav .ni.on{color:var(--primary);background:var(--primary-light);font-weight:800;}
+.nav .ni.on .e{transform:none;}
+.nav .ni.cta{background:var(--primary-gradient);color:#fff;font-weight:800;}
 </style>
 </head>
 <body>
 <div class="phone">
   <div class="topbar">
     <div class="brand">蓝医保 · 长期医疗险（20年保证续保）</div>
-    <div class="dots" id="dots"></div>
+    <div class="dots" id="dots" style="display:none"></div>
+    <div class="nav" id="nav"></div>
   </div>
   <div class="track" id="track">
 
@@ -326,7 +328,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans G
     </section>
 
   </div>
-  <div class="nav" id="nav"></div>
 </div>
 <script>
   const track=document.getElementById('track');
