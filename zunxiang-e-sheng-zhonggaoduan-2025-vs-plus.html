@@ -33,9 +33,48 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
 .rate-highlight { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left: 4px solid #f5a623; }
 .fade-in { animation: fadeIn 0.6s ease forwards; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Mobile table scroll indicator */
+.scroll-table-wrap { position: relative; }
+.scroll-table-wrap::after {
+  content: "← 左右滑动查看更多 →";
+  display: block;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  padding: 10px 0 4px;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .scroll-table-wrap::after { display: none; }
+}
+.scroll-table-wrap .scroll-inner {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+/* Right-edge fade to hint scroll */
+.scroll-shadow {
+  background: linear-gradient(to right, white 30%, rgba(255,255,255,0)),
+              linear-gradient(to right, rgba(255,255,255,0), white 70%) 100% 0,
+              linear-gradient(to right, rgba(0,0,0,0.08), rgba(255,255,255,0)),
+              linear-gradient(to right, rgba(255,255,255,0), rgba(0,0,0,0.08)) 100% 0;
+  background-repeat: no-repeat;
+  background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+@media (min-width: 768px) {
+  .scroll-shadow { background: none; }
+}
+
+/* Contact float bar on mobile */
+.contact-bar { background: white; box-shadow: 0 -2px 12px rgba(0,0,0,0.1); position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; }
+@media (min-width: 768px) {
+  .contact-bar { display: none; }
+}
 </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="bg-gray-50 text-gray-800 pb-16 md:pb-0">
 
 <!-- ========== HERO ========== -->
 <header class="gradient-hero text-white relative overflow-hidden">
@@ -43,20 +82,25 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
     <div class="absolute top-10 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
     <div class="absolute bottom-10 right-10 w-96 h-96 bg-blue-300 rounded-full blur-3xl"></div>
   </div>
-  <div class="max-w-6xl mx-auto px-5 py-20 relative z-10">
-    <div class="inline-block bg-white/20 backdrop-blur text-white text-sm px-4 py-1.5 rounded-full mb-6">
-      <i class="fa fa-shield mr-2"></i>众安保险 · 尊享e生系列
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-20 relative z-10">
+    <div class="flex flex-wrap items-center gap-3 mb-6">
+      <div class="inline-block bg-white/20 backdrop-blur text-white text-sm px-4 py-1.5 rounded-full">
+        <i class="fa fa-shield mr-2"></i>众安保险 · 尊享e生系列
+      </div>
+      <div class="inline-block bg-white/10 backdrop-blur text-white/90 text-xs px-4 py-1.5 rounded-full border border-white/20">
+        <i class="fa fa-user-circle mr-1"></i>苏茗 · 明亚保险经纪
+      </div>
     </div>
-    <h1 class="text-4xl md:text-5xl font-black mb-4 leading-tight">
+    <h1 class="text-3xl md:text-5xl font-black mb-4 leading-tight">
       尊享e生·中高端医疗保险<br>
       <span class="text-yellow-300">2025版 vs PLUS版</span> 全面对比
     </h1>
-    <p class="text-lg md:text-xl text-blue-100 max-w-2xl mb-8">
+    <p class="text-base md:text-xl text-blue-100 max-w-2xl mb-8">
       一款中端医疗，两种配置方案。选对不选贵，找到最适合你家庭的那一款。
     </p>
     <div class="flex flex-wrap gap-4">
-      <a href="#compare" class="bg-white text-[#0159a1] px-7 py-3.5 rounded-xl font-bold hover:bg-blue-50 transition shadow-lg">查看详细对比 <i class="fa fa-arrow-down ml-2"></i></a>
-      <a href="#rate" class="bg-white/20 backdrop-blur text-white border border-white/30 px-7 py-3.5 rounded-xl font-semibold hover:bg-white/30 transition">费率表 <i class="fa fa-table ml-2"></i></a>
+      <a href="#compare" class="bg-white text-[#0159a1] px-7 py-3.5 rounded-xl font-bold hover:bg-blue-50 transition shadow-lg text-sm md:text-base">查看详细对比 <i class="fa fa-arrow-down ml-2"></i></a>
+      <a href="#rate" class="bg-white/20 backdrop-blur text-white border border-white/30 px-7 py-3.5 rounded-xl font-semibold hover:bg-white/30 transition text-sm md:text-base">费率表 <i class="fa fa-table ml-2"></i></a>
     </div>
   </div>
 </header>
@@ -180,8 +224,9 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
       <p class="text-gray-500 max-w-2xl mx-auto">两版产品共享核心保障框架，但在保额、医院、津贴等维度有明显差异。</p>
     </div>
 
-    <div class="overflow-x-auto rounded-xl shadow-lg">
-      <table class="w-full text-sm">
+    <div class="scroll-table-wrap rounded-xl shadow-lg">
+      <div class="scroll-inner scroll-shadow">
+      <table class="w-full text-sm min-w-[640px]">
         <thead>
           <tr class="bg-gray-900 text-white">
             <th class="text-left p-4 font-semibold min-w-[220px]">保障项目</th>
@@ -319,6 +364,7 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   </div>
 </section>
@@ -342,14 +388,15 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
     </div>
 
     <!-- Tables -->
-    <div class="overflow-x-auto rounded-xl shadow-lg bg-white">
+    <div class="scroll-table-wrap rounded-xl shadow-lg bg-white">
+      <div class="scroll-inner scroll-shadow">
       <!-- std0 -->
       <div class="rate-panel" id="rate-std0">
         <div class="p-5 border-b bg-gradient-to-r from-[#0159a1] to-[#0c8ee9] text-white">
           <h3 class="font-bold text-lg">2025版 · 0免赔额</h3>
           <p class="text-sm text-blue-100">一般医疗0免赔 · 特疾/特药/先进疗法0免赔</p>
         </div>
-        <table class="w-full text-sm">
+        <table class="w-full text-sm min-w-[420px]">
           <thead><tr class="bg-gray-100"><th class="p-3 text-left">年龄</th><th class="p-3 text-right">计划一（有社保）</th><th class="p-3 text-right">计划二（有社保）</th></tr></thead>
           <tbody class="divide-y">
             <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">0-4岁</td><td class="p-3 text-right">1,263</td><td class="p-3 text-right">1,456</td></tr>
@@ -373,7 +420,7 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
           <h3 class="font-bold text-lg">2025版 · 5,000元免赔额</h3>
           <p class="text-sm text-blue-100">一般医疗5000免赔 · 特疾/特药/先进疗法0免赔</p>
         </div>
-        <table class="w-full text-sm">
+        <table class="w-full text-sm min-w-[420px]">
           <thead><tr class="bg-gray-100"><th class="p-3 text-left">年龄</th><th class="p-3 text-right">计划一（有社保）</th><th class="p-3 text-right">计划二（有社保）</th></tr></thead>
           <tbody class="divide-y">
             <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">0-4岁</td><td class="p-3 text-right">876</td><td class="p-3 text-right">1,194</td></tr>
@@ -397,7 +444,7 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
           <h3 class="font-bold text-lg">PLUS版 · 0免赔额</h3>
           <p class="text-sm text-amber-100">一般医疗0免赔 · 特疾/特药/先进疗法0免赔 · 含私立+全球救援</p>
         </div>
-        <table class="w-full text-sm">
+        <table class="w-full text-sm min-w-[420px]">
           <thead><tr class="bg-gray-100"><th class="p-3 text-left">年龄</th><th class="p-3 text-right">计划一（有社保）</th><th class="p-3 text-right">计划二（有社保）</th></tr></thead>
           <tbody class="divide-y">
             <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">0-4岁</td><td class="p-3 text-right">2,998</td><td class="p-3 text-right">3,847</td></tr>
@@ -421,7 +468,7 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
           <h3 class="font-bold text-lg">PLUS版 · 1.5万免赔额</h3>
           <p class="text-sm text-amber-100">一般医疗1.5万免赔（相对免赔，社保可抵扣）· 特疾/特药0免赔</p>
         </div>
-        <table class="w-full text-sm">
+        <table class="w-full text-sm min-w-[420px]">
           <thead><tr class="bg-gray-100"><th class="p-3 text-left">年龄</th><th class="p-3 text-right">计划一（有社保）</th><th class="p-3 text-right">计划二（有社保）</th></tr></thead>
           <tbody class="divide-y">
             <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">0-4岁</td><td class="p-3 text-right">1,974</td><td class="p-3 text-right">2,285</td></tr>
@@ -445,7 +492,7 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
           <h3 class="font-bold text-lg">PLUS版 · 3万免赔额</h3>
           <p class="text-sm text-stone-300">一般医疗3万免赔（相对免赔，社保可抵扣）· 特疾/特药0免赔</p>
         </div>
-        <table class="w-full text-sm">
+        <table class="w-full text-sm min-w-[420px]">
           <thead><tr class="bg-gray-100"><th class="p-3 text-left">年龄</th><th class="p-3 text-right">计划一（有社保）</th><th class="p-3 text-right">计划二（有社保）</th></tr></thead>
           <tbody class="divide-y">
             <tr class="hover:bg-stone-50"><td class="p-3 font-medium">0-4岁</td><td class="p-3 text-right">1,799</td><td class="p-3 text-right">2,045</td></tr>
@@ -462,6 +509,8 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
           </tbody>
         </table>
       </div>
+      </div>
+    </div>
     </div>
 
     <!-- Rate Discount Notice -->
@@ -627,8 +676,9 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
     <!-- Quick Reference -->
     <div class="mt-8 bg-white rounded-2xl shadow p-6">
       <h4 class="font-black text-lg mb-4"><i class="fa fa-table mr-2 text-[#0c8ee9]"></i>关键数据速览：30岁·有社保·计划一·年缴</h4>
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm text-center">
+      <div class="scroll-table-wrap">
+        <div class="scroll-inner scroll-shadow">
+        <table class="w-full text-sm text-center min-w-[500px]">
           <thead>
             <tr class="bg-gray-100">
               <th class="p-3 text-left">版本</th><th class="p-3">0免赔</th><th class="p-3">5000免赔</th><th class="p-3">1.5万免赔</th><th class="p-3">3万免赔</th>
@@ -651,7 +701,20 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
+    </div>
+
+    <!-- In-section contact -->
+    <div class="mt-8 bg-white rounded-2xl shadow p-6 text-center border border-gray-100">
+      <p class="text-sm text-gray-500 mb-2">还拿不准选哪个？我帮你分析</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-2">
+        <span class="font-bold text-lg">苏茗 · 明亚保险经纪</span>
+        <span class="text-xs text-gray-400">执业证：26050044060580062024001846</span>
+      </div>
+      <a href="tel:13500007815" class="inline-block bg-[#0c8ee9] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#0159a1] transition shadow">
+        <i class="fa fa-phone mr-2"></i>135 0000 7815
+      </a>
     </div>
   </div>
 </section>
@@ -661,6 +724,25 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
   <div class="max-w-4xl mx-auto px-5 text-center">
     <h2 class="text-3xl font-black mb-4">选择一款适合你的中端医疗保障</h2>
     <p class="text-blue-100 mb-8 max-w-xl mx-auto">无论是性价比之选的2025版，还是全面进阶的PLUS版，众安尊享e生都为你的健康保驾护航。</p>
+
+    <!-- Contact Card -->
+    <div class="inline-block bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-6 mb-8 text-left">
+      <div class="flex items-center gap-4 mb-3">
+        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl"><i class="fa fa-user-circle"></i></div>
+        <div>
+          <div class="font-bold text-lg">苏茗</div>
+          <div class="text-sm text-blue-200">明亚保险经纪 · 执业证号：26050044060580062024001846</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-sm text-blue-100 mt-2">
+        <i class="fa fa-phone"></i>
+        <a href="tel:13500007815" class="hover:text-white transition font-semibold tracking-wide">135 0000 7815</a>
+        <span class="text-blue-300 mx-2">|</span>
+        <i class="fa fa-wechat"></i>
+        <span>同号微信</span>
+      </div>
+    </div>
+
     <div class="flex flex-wrap justify-center gap-4">
       <a href="#rate" class="bg-white text-[#0159a1] px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition shadow-lg"><i class="fa fa-calculator mr-2"></i>查看完整费率</a>
       <a href="#compare" class="bg-white/20 backdrop-blur border border-white/30 px-8 py-4 rounded-xl font-semibold hover:bg-white/30 transition"><i class="fa fa-balance-scale mr-2"></i>返回对比</a>
@@ -671,6 +753,20 @@ body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behav
     </p>
   </div>
 </footer>
+
+<!-- ========== MOBILE CONTACT BAR ========== -->
+<div class="contact-bar px-4 py-3 flex items-center justify-between">
+  <div class="flex items-center gap-2 min-w-0">
+    <i class="fa fa-user-circle text-[#0159a1] text-lg flex-shrink-0"></i>
+    <div class="min-w-0">
+      <div class="text-sm font-bold text-gray-800 truncate">苏茗 · 明亚保险经纪</div>
+      <div class="text-xs text-gray-400">执业证：26050044060580062024001846</div>
+    </div>
+  </div>
+  <a href="tel:13500007815" class="flex-shrink-0 bg-[#0c8ee9] text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-[#0159a1] transition shadow">
+    <i class="fa fa-phone mr-1"></i>135 0000 7815
+  </a>
+</div>
 
 <script>
 function switchRateTab(tabId) {
