@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>众安尊享e生·中高端医疗保险 — 2025版 vs PLUS版 全面对比</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        za: { 50:'#f0f7ff', 100:'#e0effe', 200:'#b9dffd', 300:'#7cc5fc', 400:'#36a9f8', 500:'#0c8ee9', 600:'#0070c7', 700:'#0159a1', 800:'#064c85', 900:'#0b406e' },
+        gold: { 400:'#f5a623', 500:'#e8960f' },
+        warm: { 50:'#fefdf7', 100:'#fdf9e7', 500:'#f0c850' }
+      }
+    }
+  }
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; scroll-behavior: smooth; }
+.card-hover { transition: all 0.3s ease; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+.gradient-hero { background: linear-gradient(135deg, #0c8ee9 0%, #0159a1 50%, #0b406e 100%); }
+.gradient-plus { background: linear-gradient(135deg, #f5a623 0%, #d4760a 100%); }
+.gradient-std { background: linear-gradient(135deg, #0c8ee9 0%, #064c85 100%); }
+.tab-active { background: white; color: #0c8ee9; border-bottom: 3px solid #0c8ee9; font-weight: 700; }
+.tab-inactive { background: #f3f4f6; color: #6b7280; }
+.tab-inactive:hover { background: #e5e7eb; }
+.rate-highlight { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left: 4px solid #f5a623; }
+.fade-in { animation: fadeIn 0.6s ease forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ========== HERO ========== -->
+<header class="gradient-hero text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-10 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 bg-blue-300 rounded-full blur-3xl"></div>
+  </div>
+  <div class="max-w-6xl mx-auto px-5 py-20 relative z-10">
+    <div class="inline-block bg-white/20 backdrop-blur text-white text-sm px-4 py-1.5 rounded-full mb-6">
+      <i class="fa fa-shield mr-2"></i>众安保险 · 尊享e生系列
+    </div>
+    <h1 class="text-4xl md:text-5xl font-black mb-4 leading-tight">
+      尊享e生·中高端医疗保险<br>
+      <span class="text-yellow-300">2025版 vs PLUS版</span> 全面对比
+    </h1>
+    <p class="text-lg md:text-xl text-blue-100 max-w-2xl mb-8">
+      一款中端医疗，两种配置方案。选对不选贵，找到最适合你家庭的那一款。
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <a href="#compare" class="bg-white text-[#0159a1] px-7 py-3.5 rounded-xl font-bold hover:bg-blue-50 transition shadow-lg">查看详细对比 <i class="fa fa-arrow-down ml-2"></i></a>
+      <a href="#rate" class="bg-white/20 backdrop-blur text-white border border-white/30 px-7 py-3.5 rounded-xl font-semibold hover:bg-white/30 transition">费率表 <i class="fa fa-table ml-2"></i></a>
+    </div>
+  </div>
+</header>
+
+<!-- ========== STICKY NAV ========== -->
+<nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+  <div class="max-w-6xl mx-auto px-5 flex gap-1 overflow-x-auto text-sm font-medium">
+    <a href="#compare" class="px-4 py-3.5 whitespace-nowrap text-[#0159a1] border-b-2 border-[#0c8ee9]">核心对比</a>
+    <a href="#detail" class="px-4 py-3.5 whitespace-nowrap text-gray-500 hover:text-[#0159a1] transition">保障详情</a>
+    <a href="#rate" class="px-4 py-3.5 whitespace-nowrap text-gray-500 hover:text-[#0159a1] transition">费率表</a>
+    <a href="#service" class="px-4 py-3.5 whitespace-nowrap text-gray-500 hover:text-[#0159a1] transition">增值服务</a>
+    <a href="#choose" class="px-4 py-3.5 whitespace-nowrap text-gray-500 hover:text-[#0159a1] transition">怎么选</a>
+  </div>
+</nav>
+
+<!-- ========== SECTION: COMPARE OVERVIEW ========== -->
+<section id="compare" class="max-w-6xl mx-auto px-5 py-16">
+  <div class="text-center mb-12 fade-in">
+    <span class="text-[#0c8ee9] font-semibold text-sm tracking-wider uppercase">Product Comparison</span>
+    <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4">两张王牌，一张图看懂</h2>
+    <p class="text-gray-500 max-w-2xl mx-auto">2025版定位"普惠中端"，PLUS版定位"进阶高端"，核心差异在于<strong>医院范围</strong>和<strong>保额上限</strong>。</p>
+  </div>
+
+  <!-- Two Cards -->
+  <div class="grid md:grid-cols-2 gap-8 mb-12">
+    <!-- Standard Card -->
+    <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+      <div class="gradient-std text-white px-6 py-5">
+        <span class="bg-white/20 text-xs px-3 py-1 rounded-full">标准版</span>
+        <h3 class="text-2xl font-black mt-3">尊享e生·中高端 2025版</h3>
+        <p class="text-blue-100 mt-1 text-sm">普惠中端 · 高性价比之选</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">年度共享限额</span>
+          <span class="font-bold text-lg">300万</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">医院范围</span>
+          <span class="font-semibold text-right max-w-[60%]">公立普通部<br>+ 特需/国际/VIP</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">免赔额选择</span>
+          <span class="font-semibold">0元 / 5,000元</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">外购药械</span>
+          <span class="font-semibold">✅ 不限清单</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">私立医院</span>
+          <span class="text-red-500">❌</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">海外就医</span>
+          <span class="text-red-500">❌</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">全球紧急救援</span>
+          <span class="text-red-500">❌</span>
+        </div>
+        <div class="pt-3">
+          <span class="text-3xl font-black text-[#0159a1]">¥805<span class="text-base font-normal text-gray-400">/年起</span></span>
+          <span class="text-xs text-gray-400 block">30岁·有社保·计划一·0免赔</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLUS Card -->
+    <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden ring-2 ring-amber-300">
+      <div class="gradient-plus text-white px-6 py-5 relative">
+        <div class="absolute top-3 right-3 bg-white text-[#d4760a] text-xs px-3 py-1 rounded-full font-bold">进阶之选</div>
+        <span class="bg-white/20 text-xs px-3 py-1 rounded-full">PLUS版</span>
+        <h3 class="text-2xl font-black mt-3">尊享e生·中高端 PLUS 2025版</h3>
+        <p class="text-amber-100 mt-1 text-sm">全面进阶 · 品质医疗旗舰</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">年度共享限额</span>
+          <span class="font-bold text-lg text-[#d4760a]">计划一 600万<br>计划二 800万</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">医院范围</span>
+          <span class="font-semibold text-right max-w-[60%]">公立普通部+特需/国际/VIP<br><span class="text-[#d4760a]">+ 指定私立医院</span></span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">免赔额选择</span>
+          <span class="font-semibold">0元 / 1.5万 / 3万</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">外购药械</span>
+          <span class="font-semibold">✅ 不限清单</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">私立医院</span>
+          <span class="text-green-500 font-semibold">✅ 含和睦家等</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">海外就医</span>
+          <span class="text-green-500 font-semibold">✅ 香港/日本/美国</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b">
+          <span class="text-gray-500">全球紧急救援</span>
+          <span class="text-green-500 font-semibold">✅</span>
+        </div>
+        <div class="pt-3">
+          <span class="text-3xl font-black text-[#d4760a]">¥2,312<span class="text-base font-normal text-gray-400">/年起</span></span>
+          <span class="text-xs text-gray-400 block">30岁·有社保·计划一·0免赔</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION: DETAIL COMPARISON ========== -->
+<section id="detail" class="bg-white py-16">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <span class="text-[#0c8ee9] font-semibold text-sm tracking-wider uppercase">Coverage Details</span>
+      <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4">保障责任逐项对比</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto">两版产品共享核心保障框架，但在保额、医院、津贴等维度有明显差异。</p>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl shadow-lg">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-gray-900 text-white">
+            <th class="text-left p-4 font-semibold min-w-[220px]">保障项目</th>
+            <th class="text-center p-4 font-semibold min-w-[180px] bg-[#0159a1]">2025版</th>
+            <th class="text-center p-4 font-semibold min-w-[180px] bg-[#d4760a]">PLUS版</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          <tr class="hover:bg-gray-50">
+            <td class="p-4 font-medium bg-gray-50" colspan="3"><i class="fa fa-heartbeat text-[#0c8ee9] mr-2"></i>核心必选责任</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">年度共享总限额</td>
+            <td class="p-4 text-center font-semibold">300万</td>
+            <td class="p-4 text-center font-semibold text-[#d4760a]">计划一 600万 / 计划二 800万</td>
+          </tr>
+          <tr class="hover:bg-gray-50 bg-yellow-50/50">
+            <td class="p-4">一般医疗保险金</td>
+            <td class="p-4 text-center">共享300万</td>
+            <td class="p-4 text-center text-[#d4760a]">共享600万/800万</td>
+          </tr>
+          <tr class="hover:bg-gray-50 bg-yellow-50/50">
+            <td class="p-4">特定疾病医疗保险金</td>
+            <td class="p-4 text-center">共享300万</td>
+            <td class="p-4 text-center text-[#d4760a]">共享600万/800万</td>
+          </tr>
+          <tr class="hover:bg-gray-50 bg-yellow-50/50">
+            <td class="p-4">外购药品及医疗器械</td>
+            <td class="p-4 text-center text-green-600">✅ 共享300万，不限清单</td>
+            <td class="p-4 text-center text-green-600">✅ 共享600万/800万，不限清单</td>
+          </tr>
+          <tr class="hover:bg-gray-50 bg-yellow-50/50">
+            <td class="p-4">特定药品费用（含CAR-T）</td>
+            <td class="p-4 text-center">共享300万，0免赔，100%</td>
+            <td class="p-4 text-center">共享600万/800万，0免赔，100%</td>
+          </tr>
+          <tr class="hover:bg-gray-50 bg-yellow-50/50">
+            <td class="p-4">恶性肿瘤先进疗法<br><span class="text-xs text-gray-400">(质子重离子/硼中子/光免疫)</span></td>
+            <td class="p-4 text-center">共享300万，0免赔，100%<br><span class="text-xs text-gray-400">质子重离子+硼中子+光免疫</span></td>
+            <td class="p-4 text-center text-[#d4760a]">共享600万/800万<br><span class="text-xs text-gray-400">同上+更多海外机构</span></td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4 font-medium bg-gray-50" colspan="3"><i class="fa fa-plus-circle text-[#f5a623] mr-2"></i>PLUS版独有责任</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">意外紧急牙齿门急诊</td>
+            <td class="p-4 text-center text-red-500">❌</td>
+            <td class="p-4 text-center text-green-600">✅ 含</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">全球紧急救援服务</td>
+            <td class="p-4 text-center text-red-500">❌</td>
+            <td class="p-4 text-center text-green-600">✅ 含</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">临床急需进口药品<br><span class="text-xs text-gray-400">(海南博鳌/香港等)</span></td>
+            <td class="p-4 text-center">通过特药清单覆盖</td>
+            <td class="p-4 text-center text-green-600">✅ 计划二扩展至香港指定机构</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4 font-medium bg-gray-50" colspan="3"><i class="fa fa-stethoscope mr-2"></i>津贴与补贴</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">特定疾病住院津贴</td>
+            <td class="p-4 text-center">150元/天<br><span class="text-xs text-gray-400">单次≤30天 年≤180天</span></td>
+            <td class="p-4 text-center text-[#d4760a] font-semibold">300元/天<br><span class="text-xs text-gray-400">单次≤30天 年≤180天</span></td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">特定疾病异地转诊</td>
+            <td class="p-4 text-center">交通 1万</td>
+            <td class="p-4 text-center text-[#d4760a] font-semibold">交通+住宿 2万</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4 font-medium bg-gray-50" colspan="3"><i class="fa fa-hospital-o mr-2"></i>医院范围</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">公立普通部</td>
+            <td class="p-4 text-center text-green-600">✅</td>
+            <td class="p-4 text-center text-green-600">✅</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">公立特需/国际/VIP部</td>
+            <td class="p-4 text-center text-green-600">✅</td>
+            <td class="p-4 text-center text-green-600">✅</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">指定私立医院</td>
+            <td class="p-4 text-center text-red-500">❌</td>
+            <td class="p-4 text-center text-green-600 font-semibold">✅ 计划二含和睦家等</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">海外特定疾病就医<br><span class="text-xs text-gray-400">(28种特定疾病)</span></td>
+            <td class="p-4 text-center text-red-500">❌</td>
+            <td class="p-4 text-center text-green-600 font-semibold">✅ 计划二<br>香港/日本/美国</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4 font-medium bg-gray-50" colspan="3"><i class="fa fa-sliders mr-2"></i>免赔额选项</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">可选免赔额</td>
+            <td class="p-4 text-center">0元 / 5,000元</td>
+            <td class="p-4 text-center">0元 / 1.5万 / 3万</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">特疾/特药/先进疗法免赔</td>
+            <td class="p-4 text-center text-green-600" colspan="2">均0免赔</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4 font-medium bg-gray-50" colspan="3"><i class="fa fa-puzzle-piece mr-2"></i>可选加油包</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">门急诊医疗</td>
+            <td class="p-4 text-center">✅ 可选（赔付比例50%）</td>
+            <td class="p-4 text-center">✅ 可选A/B（B含昂贵私立）</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">重疾保险金</td>
+            <td class="p-4 text-center">✅ 可选（5-20万）</td>
+            <td class="p-4 text-center">✅ 可选（5-20万）</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">互联网药品费用</td>
+            <td class="p-4 text-center">✅ 可选</td>
+            <td class="p-4 text-center">✅ 可选</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">昂贵医疗机构加油包</td>
+            <td class="p-4 text-center text-red-500">❌</td>
+            <td class="p-4 text-center text-green-600">✅ 可选</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="p-4">家庭共享免赔额</td>
+            <td class="p-4 text-center">✅ 可附加</td>
+            <td class="p-4 text-center">✅ 可附加</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION: RATE TABLE ========== -->
+<section id="rate" class="py-16 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <span class="text-[#0c8ee9] font-semibold text-sm tracking-wider uppercase">Premium Rates</span>
+      <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4">费率对比（年缴 · 有社保 · 首年）</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto">切換不同免赔额方案，查看各年龄段保费。家庭单可有额外折扣。</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 mb-8" id="rateTabs">
+      <button class="tab-active px-5 py-2.5 rounded-lg text-sm transition" onclick="switchRateTab('std0')">2025版 · 0免赔</button>
+      <button class="tab-inactive px-5 py-2.5 rounded-lg text-sm transition" onclick="switchRateTab('std5k')">2025版 · 5000免赔</button>
+      <button class="tab-inactive px-5 py-2.5 rounded-lg text-sm transition" onclick="switchRateTab('plus0')">PLUS版 · 0免赔</button>
+      <button class="tab-inactive px-5 py-2.5 rounded-lg text-sm transition" onclick="switchRateTab('plus15k')">PLUS版 · 1.5万免赔</button>
+      <button class="tab-inactive px-5 py-2.5 rounded-lg text-sm transition" onclick="switchRateTab('plus30k')">PLUS版 · 3万免赔</button>
+    </div>
+
+    <!-- Tables -->
+    <div class="overflow-x-auto rounded-xl shadow-lg bg-white">
+      <!-- std0 -->
+      <div class="rate-panel" id="rate-std0">
+        <div class="p-5 border-b bg-gradient-to-r from-[#0159a1] to-[#0c8ee9] text-white">
+          <h3 class="font-bold text-lg">2025版 · 0免赔额</h3>
+          <p class="text-sm text-blue-100">一般医疗0免赔 · 特疾/特药/先进疗法0免赔</p>
+        </div>
+        <table class="w-full text-sm">
+          <thead><tr class="bg-gray-100"><th class="p-3 text-left">年龄</th><th class="p-3 text-right">计划一（有社保）</th><th class="p-3 text-right">计划二（有社保）</th></tr></thead>
+          <tbody class="divide-y">
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">0-4岁</td><td class="p-3 text-right">1,263</td><td class="p-3 text-right">1,456</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">5-7岁</td><td class="p-3 text-right">1,127</td><td class="p-3 text-right">1,299</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">8-18岁</td><td class="p-3 text-right">520</td><td class="p-3 text-right">624</td></tr>
+            <tr class="hover:bg-blue-50/50 rate-highlight"><td class="p-3 font-bold">26-30岁</td><td class="p-3 text-right font-bold text-lg">805</td><td class="p-3 text-right font-bold">966</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">31-35岁</td><td class="p-3 text-right">950</td><td class="p-3 text-right">1,140</td></tr>
+            <tr class="hover:bg-blue-50/50 rate-highlight"><td class="p-3 font-bold">36-40岁</td><td class="p-3 text-right font-bold">1,126</td><td class="p-3 text-right font-bold">1,351</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">41-45岁</td><td class="p-3 text-right">1,452</td><td class="p-3 text-right">1,742</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">46-50岁</td><td class="p-3 text-right">1,935</td><td class="p-3 text-right">2,246</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">51-55岁</td><td class="p-3 text-right">2,594</td><td class="p-3 text-right">3,113</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">56-60岁</td><td class="p-3 text-right">3,439</td><td class="p-3 text-right">3,955</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">61-65岁</td><td class="p-3 text-right">4,813</td><td class="p-3 text-right">5,535</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- std5000 -->
+      <div class="rate-panel hidden" id="rate-std5k">
+        <div class="p-5 border-b bg-gradient-to-r from-[#064c85] to-[#0b406e] text-white">
+          <h3 class="font-bold text-lg">2025版 · 5,000元免赔额</h3>
+          <p class="text-sm text-blue-100">一般医疗5000免赔 · 特疾/特药/先进疗法0免赔</p>
+        </div>
+        <table class="w-full text-sm">
+          <thead><tr class="bg-gray-100"><th class="p-3 text-left">年龄</th><th class="p-3 text-right">计划一（有社保）</th><th class="p-3 text-right">计划二（有社保）</th></tr></thead>
+          <tbody class="divide-y">
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">0-4岁</td><td class="p-3 text-right">876</td><td class="p-3 text-right">1,194</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">5-7岁</td><td class="p-3 text-right">781</td><td class="p-3 text-right">1,065</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">8-18岁</td><td class="p-3 text-right">364</td><td class="p-3 text-right">512</td></tr>
+            <tr class="hover:bg-blue-50/50 rate-highlight"><td class="p-3 font-bold">26-30岁</td><td class="p-3 text-right font-bold text-lg">564</td><td class="p-3 text-right font-bold">792</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">31-35岁</td><td class="p-3 text-right">665</td><td class="p-3 text-right">935</td></tr>
+            <tr class="hover:bg-blue-50/50 rate-highlight"><td class="p-3 font-bold">36-40岁</td><td class="p-3 text-right font-bold">788</td><td class="p-3 text-right font-bold">1,108</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">41-45岁</td><td class="p-3 text-right">1,016</td><td class="p-3 text-right">1,428</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">46-50岁</td><td class="p-3 text-right">1,310</td><td class="p-3 text-right">1,842</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">51-55岁</td><td class="p-3 text-right">1,816</td><td class="p-3 text-right">2,553</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">56-60岁</td><td class="p-3 text-right">2,407</td><td class="p-3 text-right">3,243</td></tr>
+            <tr class="hover:bg-blue-50/50"><td class="p-3 font-medium">61-65岁</td><td class="p-3 text-right">3,369</td><td class="p-3 text-right">4,539</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- plus0 -->
+      <div class="rate-panel hidden" id="rate-plus0">
+        <div class="p-5 border-b gradient-plus text-white">
+          <h3 class="font-bold text-lg">PLUS版 · 0免赔额</h3>
+          <p class="text-sm text-amber-100">一般医疗0免赔 · 特疾/特药/先进疗法0免赔 · 含私立+全球救援</p>
+        </div>
+        <table class="w-full text-sm">
+          <thead><tr class="bg-gray-100"><th class="p-3 text-left">年龄</th><th class="p-3 text-right">计划一（有社保）</th><th class="p-3 text-right">计划二（有社保）</th></tr></thead>
+          <tbody class="divide-y">
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">0-4岁</td><td class="p-3 text-right">2,998</td><td class="p-3 text-right">3,847</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">5-7岁</td><td class="p-3 text-right">2,736</td><td class="p-3 text-right">3,167</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">8-18岁</td><td class="p-3 text-right">1,930</td><td class="p-3 text-right">2,768</td></tr>
+            <tr class="hover:bg-amber-50/50 rate-highlight"><td class="p-3 font-bold">26-30岁</td><td class="p-3 text-right font-bold text-lg">2,312</td><td class="p-3 text-right font-bold">2,876</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">31-35岁</td><td class="p-3 text-right">2,550</td><td class="p-3 text-right">3,185</td></tr>
+            <tr class="hover:bg-amber-50/50 rate-highlight"><td class="p-3 font-bold">36-40岁</td><td class="p-3 text-right font-bold">3,003</td><td class="p-3 text-right font-bold">4,379</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">41-45岁</td><td class="p-3 text-right">4,103</td><td class="p-3 text-right">5,952</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">46-50岁</td><td class="p-3 text-right">5,355</td><td class="p-3 text-right">7,710</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">51-55岁</td><td class="p-3 text-right">7,059</td><td class="p-3 text-right">10,151</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">56-60岁</td><td class="p-3 text-right">8,923</td><td class="p-3 text-right">13,588</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">61-65岁</td><td class="p-3 text-right">10,922</td><td class="p-3 text-right">14,860</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- plus15k -->
+      <div class="rate-panel hidden" id="rate-plus15k">
+        <div class="p-5 border-b bg-gradient-to-r from-amber-600 to-amber-700 text-white">
+          <h3 class="font-bold text-lg">PLUS版 · 1.5万免赔额</h3>
+          <p class="text-sm text-amber-100">一般医疗1.5万免赔（相对免赔，社保可抵扣）· 特疾/特药0免赔</p>
+        </div>
+        <table class="w-full text-sm">
+          <thead><tr class="bg-gray-100"><th class="p-3 text-left">年龄</th><th class="p-3 text-right">计划一（有社保）</th><th class="p-3 text-right">计划二（有社保）</th></tr></thead>
+          <tbody class="divide-y">
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">0-4岁</td><td class="p-3 text-right">1,974</td><td class="p-3 text-right">2,285</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">5-7岁</td><td class="p-3 text-right">1,625</td><td class="p-3 text-right">1,794</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">8-18岁</td><td class="p-3 text-right">1,064</td><td class="p-3 text-right">1,201</td></tr>
+            <tr class="hover:bg-amber-50/50 rate-highlight"><td class="p-3 font-bold">26-30岁</td><td class="p-3 text-right font-bold text-lg">1,199</td><td class="p-3 text-right font-bold">1,435</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">31-35岁</td><td class="p-3 text-right">1,369</td><td class="p-3 text-right">1,549</td></tr>
+            <tr class="hover:bg-amber-50/50 rate-highlight"><td class="p-3 font-bold">36-40岁</td><td class="p-3 text-right font-bold">1,655</td><td class="p-3 text-right font-bold">2,184</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">41-45岁</td><td class="p-3 text-right">2,146</td><td class="p-3 text-right">2,536</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">46-50岁</td><td class="p-3 text-right">2,957</td><td class="p-3 text-right">3,496</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">51-55岁</td><td class="p-3 text-right">3,899</td><td class="p-3 text-right">4,579</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">56-60岁</td><td class="p-3 text-right">5,188</td><td class="p-3 text-right">5,864</td></tr>
+            <tr class="hover:bg-amber-50/50"><td class="p-3 font-medium">61-65岁</td><td class="p-3 text-right">6,726</td><td class="p-3 text-right">7,412</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- plus30k -->
+      <div class="rate-panel hidden" id="rate-plus30k">
+        <div class="p-5 border-b bg-gradient-to-r from-stone-700 to-stone-800 text-white">
+          <h3 class="font-bold text-lg">PLUS版 · 3万免赔额</h3>
+          <p class="text-sm text-stone-300">一般医疗3万免赔（相对免赔，社保可抵扣）· 特疾/特药0免赔</p>
+        </div>
+        <table class="w-full text-sm">
+          <thead><tr class="bg-gray-100"><th class="p-3 text-left">年龄</th><th class="p-3 text-right">计划一（有社保）</th><th class="p-3 text-right">计划二（有社保）</th></tr></thead>
+          <tbody class="divide-y">
+            <tr class="hover:bg-stone-50"><td class="p-3 font-medium">0-4岁</td><td class="p-3 text-right">1,799</td><td class="p-3 text-right">2,045</td></tr>
+            <tr class="hover:bg-stone-50"><td class="p-3 font-medium">5-7岁</td><td class="p-3 text-right">1,481</td><td class="p-3 text-right">1,618</td></tr>
+            <tr class="hover:bg-stone-50"><td class="p-3 font-medium">8-18岁</td><td class="p-3 text-right">861</td><td class="p-3 text-right">972</td></tr>
+            <tr class="hover:bg-stone-50 rate-highlight"><td class="p-3 font-bold">26-30岁</td><td class="p-3 text-right font-bold text-lg">1,039</td><td class="p-3 text-right font-bold">1,244</td></tr>
+            <tr class="hover:bg-stone-50"><td class="p-3 font-medium">31-35岁</td><td class="p-3 text-right">1,208</td><td class="p-3 text-right">1,367</td></tr>
+            <tr class="hover:bg-stone-50 rate-highlight"><td class="p-3 font-bold">36-40岁</td><td class="p-3 text-right font-bold">1,460</td><td class="p-3 text-right font-bold">1,927</td></tr>
+            <tr class="hover:bg-stone-50"><td class="p-3 font-medium">41-45岁</td><td class="p-3 text-right">1,890</td><td class="p-3 text-right">2,233</td></tr>
+            <tr class="hover:bg-stone-50"><td class="p-3 font-medium">46-50岁</td><td class="p-3 text-right">2,567</td><td class="p-3 text-right">3,035</td></tr>
+            <tr class="hover:bg-stone-50"><td class="p-3 font-medium">51-55岁</td><td class="p-3 text-right">3,411</td><td class="p-3 text-right">4,006</td></tr>
+            <tr class="hover:bg-stone-50"><td class="p-3 font-medium">56-60岁</td><td class="p-3 text-right">4,472</td><td class="p-3 text-right">5,056</td></tr>
+            <tr class="hover:bg-stone-50"><td class="p-3 font-medium">61-65岁</td><td class="p-3 text-right">6,072</td><td class="p-3 text-right">6,691</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Rate Discount Notice -->
+    <div class="mt-6 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-5">
+      <div class="flex items-start gap-3">
+        <i class="fa fa-users text-2xl text-green-600 mt-0.5"></i>
+        <div>
+          <h4 class="font-bold text-green-800">家庭单折上折</h4>
+          <p class="text-sm text-green-700 mt-1">
+            同一投保人名下：<strong>2人 95折 · 3人 9折 · 4人 85折 · 5人及以上 8折</strong>。<br>
+            尊享e生系列 + 众民保系列可跨产品累计人数。2025版和PLUS版之间也支持家庭单优惠。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION: VALUE-ADDED SERVICES ========== -->
+<section id="service" class="py-16 bg-white">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <span class="text-[#0c8ee9] font-semibold text-sm tracking-wider uppercase">Health Management</span>
+      <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4">增值服务对比</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto">买保险不止是买保障，更是买服务。两版产品的增值服务有何不同？</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- 2025版服务 -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 border-t-4 border-[#0c8ee9]">
+        <h3 class="text-xl font-black mb-1">2025版 <span class="text-[#0c8ee9]">健康管理服务</span></h3>
+        <p class="text-gray-500 text-sm mb-6">基础版健康管理，覆盖就医全流程核心环节</p>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+            <i class="fa fa-phone text-[#0c8ee9] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold">就医规划与日常咨询</span><p class="text-xs text-gray-500">7×24小时在线问诊 · 就医分诊建议</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+            <i class="fa fa-calendar-check-o text-[#0c8ee9] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold">门诊协助就医</span><p class="text-xs text-gray-500">专家门诊预约协调（1次/年）· 陪诊服务</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+            <i class="fa fa-hospital-o text-[#0c8ee9] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold">住院协助</span><p class="text-xs text-gray-500">床位优先安排 · 住院探视（1次/年）</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+            <i class="fa fa-medkit text-[#0c8ee9] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold">特药直付服务</span><p class="text-xs text-gray-500">恶性肿瘤特药直付 · 冷链配送到家</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+            <i class="fa fa-truck text-[#0c8ee9] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold">出院交通安排</span><p class="text-xs text-gray-500">200公里内专车护送 · 医护随行</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+            <i class="fa fa-heartbeat text-[#0c8ee9] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold">术后康复管理</span><p class="text-xs text-gray-500">居家康复指导 · 北大医疗康复医院远程随访</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLUS版服务 -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 border-t-4 border-[#f5a623] ring-1 ring-amber-100">
+        <h3 class="text-xl font-black mb-1">PLUS版 <span class="text-[#f5a623]">尊享健康管理服务</span></h3>
+        <p class="text-gray-500 text-sm mb-6">全面升级版 + 全球救援 + 海外就医支持</p>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg">
+            <i class="fa fa-check-circle text-[#f5a623] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold">包含2025版全部服务</span><p class="text-xs text-gray-500">上述6项基础服务全部涵盖</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg">
+            <i class="fa fa-globe text-[#f5a623] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold text-[#d4760a]">全球紧急救援 <span class="bg-[#d4760a] text-white text-xs px-1.5 py-0.5 rounded ml-1">PLUS独有</span></span><p class="text-xs text-gray-500">境外旅行意外/突发疾病 · 紧急医疗转运 · 遗体送返</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg">
+            <i class="fa fa-plane text-[#f5a623] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold text-[#d4760a]">海外就医安排 <span class="bg-[#d4760a] text-white text-xs px-1.5 py-0.5 rounded ml-1">PLUS独有</span></span><p class="text-xs text-gray-500">香港/日本/美国就医协调 · 医疗翻译 · 签证协助</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg">
+            <i class="fa fa-comments text-[#f5a623] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold text-[#d4760a]">海外二诊 <span class="bg-[#d4760a] text-white text-xs px-1.5 py-0.5 rounded ml-1">PLUS独有</span></span><p class="text-xs text-gray-500">国际知名专家远程二次诊疗意见</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg">
+            <i class="fa fa-shield text-[#f5a623] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold text-[#d4760a]">紧急牙齿门急诊 <span class="bg-[#d4760a] text-white text-xs px-1.5 py-0.5 rounded ml-1">PLUS独有</span></span><p class="text-xs text-gray-500">意外导致的紧急牙齿治疗费用报销</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg">
+            <i class="fa fa-star text-[#f5a623] text-xl w-8 text-center"></i>
+            <div><span class="font-semibold">升级住院津贴 & 异地转诊</span><p class="text-xs text-gray-500">住院津贴300元/天 · 异地转诊含住宿费 最高2万</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION: HOW TO CHOOSE ========== -->
+<section id="choose" class="py-16 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-12">
+      <span class="text-[#0c8ee9] font-semibold text-sm tracking-wider uppercase">Decision Guide</span>
+      <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4">两版产品，怎么选？</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto">一张图帮你做决策，找到最适合你的那一款。</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Scenario 1 -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-t-4 border-green-500">
+        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4">
+          <i class="fa fa-user text-green-600 text-xl"></i>
+        </div>
+        <h3 class="font-black text-lg mb-3">选 2025版 就够了</h3>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li class="flex items-start gap-2"><i class="fa fa-check text-green-500 mt-1"></i>预算有限，追求性价比</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-green-500 mt-1"></i>主要在国内公立医院就医</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-green-500 mt-1"></i>不需要私立医院和海外就医</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-green-500 mt-1"></i>家庭参保，用折扣控制成本</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-green-500 mt-1"></i>30岁仅需 805元/年起</li>
+        </ul>
+        <div class="mt-4 pt-4 border-t text-center">
+          <span class="text-2xl font-black text-green-600">¥805<span class="text-sm font-normal text-gray-400">/年起</span></span>
+        </div>
+      </div>
+
+      <!-- Scenario 2 -->
+      <div class="bg-white rounded-2xl shadow-xl p-6 card-hover border-t-4 border-[#f5a623] ring-2 ring-amber-200 relative">
+        <div class="absolute -top-3 right-6 bg-[#f5a623] text-white text-xs px-3 py-1 rounded-full font-bold">推荐</div>
+        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+          <i class="fa fa-diamond text-amber-500 text-xl"></i>
+        </div>
+        <h3 class="font-black text-lg mb-3">选 PLUS版 更合适</h3>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li class="flex items-start gap-2"><i class="fa fa-check text-amber-500 mt-1"></i>看重私立医院就医体验</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-amber-500 mt-1"></i>希望有全球紧急救援保障</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-amber-500 mt-1"></i>对海外先进治疗有需求</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-amber-500 mt-1"></i>愿意为品质医疗多付保费</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-amber-500 mt-1"></i>30岁 2,312元/年起（含私立+全球救援）</li>
+        </ul>
+        <div class="mt-4 pt-4 border-t text-center">
+          <span class="text-2xl font-black text-amber-500">¥2,312<span class="text-sm font-normal text-gray-400">/年起</span></span>
+        </div>
+      </div>
+
+      <!-- Scenario 3 -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 card-hover border-t-4 border-blue-600">
+        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+          <i class="fa fa-lightbulb-o text-blue-600 text-xl"></i>
+        </div>
+        <h3 class="font-black text-lg mb-3">折中方案：PLUS + 高免赔</h3>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li class="flex items-start gap-2"><i class="fa fa-check text-blue-500 mt-1"></i>想要PLUS的保障范围</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-blue-500 mt-1"></i>但预算有限，想控制保费</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-blue-500 mt-1"></i>选 PLUS 1.5万/3万免赔</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-blue-500 mt-1"></i>大病用PLUS，小病用社保</li>
+          <li class="flex items-start gap-2"><i class="fa fa-check text-blue-500 mt-1"></i>30岁仅需 1,199元/年起（1.5万免赔）</li>
+        </ul>
+        <div class="mt-4 pt-4 border-t text-center">
+          <span class="text-2xl font-black text-blue-600">¥1,199<span class="text-sm font-normal text-gray-400">/年起</span></span>
+          <span class="block text-xs text-blue-500 mt-1">PLUS计划一·1.5万免赔</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="mt-8 bg-white rounded-2xl shadow p-6">
+      <h4 class="font-black text-lg mb-4"><i class="fa fa-table mr-2 text-[#0c8ee9]"></i>关键数据速览：30岁·有社保·计划一·年缴</h4>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-center">
+          <thead>
+            <tr class="bg-gray-100">
+              <th class="p-3 text-left">版本</th><th class="p-3">0免赔</th><th class="p-3">5000免赔</th><th class="p-3">1.5万免赔</th><th class="p-3">3万免赔</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t hover:bg-blue-50/50">
+              <td class="p-3 text-left font-semibold">2025版</td>
+              <td class="p-3 font-bold text-lg">¥805</td>
+              <td class="p-3 font-bold text-lg">¥564</td>
+              <td class="p-3 text-gray-400">—</td>
+              <td class="p-3 text-gray-400">—</td>
+            </tr>
+            <tr class="border-t hover:bg-amber-50/50">
+              <td class="p-3 text-left font-semibold text-[#d4760a]">PLUS版</td>
+              <td class="p-3 font-bold text-lg">¥2,312</td>
+              <td class="p-3 text-gray-400">—</td>
+              <td class="p-3 font-bold text-lg">¥1,199</td>
+              <td class="p-3 font-bold text-lg">¥1,039</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER CTA ========== -->
+<footer class="gradient-hero text-white py-16">
+  <div class="max-w-4xl mx-auto px-5 text-center">
+    <h2 class="text-3xl font-black mb-4">选择一款适合你的中端医疗保障</h2>
+    <p class="text-blue-100 mb-8 max-w-xl mx-auto">无论是性价比之选的2025版，还是全面进阶的PLUS版，众安尊享e生都为你的健康保驾护航。</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="#rate" class="bg-white text-[#0159a1] px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition shadow-lg"><i class="fa fa-calculator mr-2"></i>查看完整费率</a>
+      <a href="#compare" class="bg-white/20 backdrop-blur border border-white/30 px-8 py-4 rounded-xl font-semibold hover:bg-white/30 transition"><i class="fa fa-balance-scale mr-2"></i>返回对比</a>
+    </div>
+    <p class="text-xs text-blue-200 mt-12">
+      * 以上保费为首次投保标准费率（有社保），实际保费以投保时核保结果为准。<br>
+      * 具体保障责任以保险合同条款为准。众安在线财产保险股份有限公司承保。
+    </p>
+  </div>
+</footer>
+
+<script>
+function switchRateTab(tabId) {
+  document.querySelectorAll('#rateTabs button').forEach(btn => { btn.className = 'tab-inactive px-5 py-2.5 rounded-lg text-sm transition'; });
+  const btn = document.querySelector(`[onclick="switchRateTab('${tabId}')"]`);
+  if (btn) btn.className = 'tab-active px-5 py-2.5 rounded-lg text-sm transition';
+
+  document.querySelectorAll('.rate-panel').forEach(p => p.classList.add('hidden'));
+  const panel = document.getElementById('rate-' + tabId);
+  if (panel) panel.classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
