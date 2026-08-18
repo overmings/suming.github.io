@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>0岁宝宝 保障 + 现金池 · 手机讲解版</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#f4f6f9;color:#1f2733;line-height:1.6}
+.wrap{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding:0 0 40px}
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eef1f5;padding:10px 16px 6px}
+.title{font-size:17px;font-weight:700}
+.sub{font-size:12px;color:#8a93a0;margin-top:2px}
+.toggle{display:flex;gap:8px;align-items:center;margin-top:10px}
+.tg{flex:1;text-align:center;font-size:14px;font-weight:700;padding:9px 0;border-radius:10px;
+  background:#f0f3f7;color:#6b7480;border:1px solid #e7ebf0;cursor:pointer;user-select:none;transition:all .12s}
+.tg.on{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.tg:active{transform:scale(.97)}
+.baby-tag{font-size:12px;color:#1f6fb2;font-weight:700;flex:0 0 auto}
+.steps{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.step{flex:0 0 auto;font-size:11px;padding:3px 9px;border-radius:20px;background:#f0f3f7;color:#6b7480;white-space:nowrap;cursor:pointer;user-select:none;transition:transform .12s}
+.step.on{background:#1f9d55;color:#fff}
+.step:active{transform:scale(.94)}
+.hero{padding:18px 16px 6px}
+.hero .one{font-size:15px;font-weight:600;background:#eafaf0;border-left:4px solid #1f9d55;
+  padding:12px 14px;border-radius:8px;color:#1c6b3c}
+.sec{padding:20px 16px 4px;scroll-margin-top:120px}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin-bottom:12px}
+.sec-h .n{flex:0 0 26px;height:26px;border-radius:50%;background:#1f9d55;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:14px}
+.card{border:1px solid #e7ebf0;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.card .nm{font-weight:700;font-size:14px}
+.card .pr{font-size:20px;font-weight:800;color:#1f6fb2;margin:2px 0}
+.card .pr small{font-size:12px;font-weight:600;color:#7a8794}
+.card .ln{font-size:13px;color:#5b6675}
+.cnt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.cnt span{font-size:11px;color:#1f6fb2;background:#eef4fb;border:1px solid #d5e4f5;border-radius:6px;padding:2px 8px;line-height:1.5}
+.cnt b{font-size:12.5px}
+.pay{font-size:12px;color:#5b6675;margin:2px 0 4px}
+.pay-r{display:inline-block;background:#f1f7ff;border:1px solid #d5e4f5;border-radius:8px;padding:4px 10px;margin:4px 6px 0 0}
+.pay-r b{color:#1f2733;font-size:14px}
+.card.b{border-color:#cfe0f3}
+.card.o{border-color:#f3e2cf}
+.note{font-size:12.5px;color:#7a8794;background:#f7f9fb;border-radius:8px;padding:10px 12px;margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin:10px 2px 0;font-size:12px;color:#5b6675}
+.legend i{display:inline-block;width:22px;height:0;border-top-width:3px;border-top-style:solid;
+  vertical-align:middle;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid #eef1f5}
+th{font-size:12px;color:#8a93a0;font-weight:600}
+tr.hi td{background:#f3fbf6;font-weight:600}
+.pts{font-size:13.5px;line-height:1.85;padding-left:4px}
+.pts li{margin-bottom:8px}
+.dim{font-size:11.5px;color:#9aa3af;margin-top:10px}
+.tip{font-size:12px;color:#1c6b3c;background:#eafaf0;border-radius:8px;padding:9px 12px;margin:6px 0 0}
+.cv{color:#1f9d55;font-weight:700}
+.db{color:#9b6dd6;font-weight:700}
+.u{font-size:9px;color:#9aa3af;margin-left:1px;font-weight:400}
+.scn{border:1px solid #e7ebf0;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.scn-h{font-size:14px;font-weight:700;margin-bottom:5px;line-height:1.45}
+.scn-h .lab{display:inline-block;background:#1f9d55;color:#fff;font-size:11px;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:middle}
+.scn-d{font-size:12px;color:#7a8794;margin-bottom:8px}
+.rows{margin:4px 0 2px;border-top:1px dashed #eef1f5;padding-top:6px}
+.rows>div{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;padding:3px 0;border-bottom:1px solid #f4f6f9}
+.rows>div span{color:#5b6675}
+.rows>div b{color:#1f2733;font-size:13px}
+.rows .sum{font-weight:700;background:#f1f7ff;border-radius:6px;margin-top:4px;border-bottom:none;padding:6px 8px}
+.rows .sum span{color:#1f6fb2;font-weight:700}
+.rows .sum b{color:#1f6fb2;font-size:14px}
+.ph{font-size:12.5px;color:#b06a00;background:#fff6e9;border:1px dashed #f0c98a;border-radius:8px;padding:10px 12px;margin-top:6px;line-height:1.7}
+.entry{display:block;background:linear-gradient(135deg,#1f6feb,#0fb5a6);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:13px 14px;border-radius:12px;text-align:center;margin-bottom:8px}
+.foot{padding:22px 16px 4px;border-top:1px solid #eef1f5;margin-top:18px;text-align:center}
+.foot-t{font-size:14px;font-weight:700;color:#1f2733}
+.foot-s{font-size:12px;color:#5b6675;margin-top:3px}
+.foot-d{font-size:11px;color:#9aa3af;margin-top:8px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="title">保障 + 现金池 · 方案讲解</div>
+    <div class="sub">为 0 岁 <span id="babyLabel">男宝</span> 设计（点下方切换男宝 / 女宝）</div>
+    <div class="toggle">
+      <span class="baby-tag">宝宝性别</span>
+      <span class="tg on" id="tgM">男宝</span>
+      <span class="tg" id="tgF">女宝</span>
+    </div>
+    <div class="steps">
+      <span class="step on">① 保障</span><span class="step">② 赔付场景</span>
+      <span class="step">③ 现金池</span><span class="step">④ 一张图</span>
+      <span class="step">⑤ 现金池价值</span><span class="step">⑥ 要点</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="one">一句话：孩子生病有钱治（重疾），另外存一笔能长大的钱（现金池），两笔各管一摊。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">1</span>保障 · 孩子生病有钱治</div>
+    <div class="card b">
+      <div class="nm">青云卫6号（终身重疾 · A款）</div>
+      <div class="pr">30万<span class="small"> 保额</span></div>
+      <div class="ln">保终身 · 不含身故（可选责任5不选）· 其他责任全加满 · 含投保人豁免</div>
+      <div class="cnt"><span>重疾 最多 <b>4</b> 次（首次+3次不同种）</span><span>中症 <b>2</b> 次 · 轻症 <b>5</b> 次</span><span>少儿特疾额外 <b>120%</b> · 罕见 <b>200%</b></span><span>恶性肿瘤-重度 最多 <b>5</b> 次</span><span>疾病关爱金（60岁前重疾 +100%）</span><span>白血病骨髓移植 + 津贴</span><span>保费补偿 + 豁免</span></div>
+      <div class="pay">交费年期任选（年缴 · <span id="babyLabel2">男宝</span>）：
+        <span class="pay-r">交 20 年 · <b><span data-m="4,359" data-f="4,239">4,359</span></b> 元</span>
+        <span class="pay-r">交 30 年 · <b><span data-m="3,135" data-f="3,045">3,135</span></b> 元</span>
+      </div>
+    </div>
+    <div class="card b">
+      <div class="nm">麦兜兜2026（定期重疾 · 华贵人寿）</div>
+      <div class="pr">100万<span class="small"> 保额</span></div>
+      <div class="ln">保 30 年（至 30 岁）· 方案二（含身故）</div>
+      <div class="cnt"><span>128 种重疾</span><span>重疾赔 <b>1</b> 次 · 100% 保额</span><span>18 岁后身故赔 100 万</span><span>无轻 / 中症 · 无多次</span></div>
+      <div class="pay">交费年期任选（年缴 · <span id="babyLabel5">男宝</span>）：
+        <span class="pay-r">交 20 年 · <b><span data-m="756" data-f="609">756</span></b> 元</span>
+        <span class="pay-r">交 30 年 · <b><span data-m="545" data-f="439">545</span></b> 元</span>
+      </div>
+    </div>
+    <div class="note">两份重疾叠加：<b>0–30 岁</b>期间重疾保额合计 <b>130 万</b>（青云卫 30 万终身 + 麦兜兜 100 万定期）；<b>30 岁后</b>麦兜兜到期，仅剩青云卫 30 万终身托底。青云卫不含身故、身故交给现金池；麦兜兜（方案二）含身故但只保到 30 岁。青云卫年缴随交费年期变：交 20 年约 <b>4,359</b> 元、交 30 年约 <b>3,135</b> 元（男宝；女宝 4,239 / 3,045）；麦兜兜固定交 30 年 <b>545</b> 元。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">2</span>赔付场景 · 真出险能赔多少</div>
+
+    <div class="scn">
+      <div class="scn-h"><span class="lab">麦兜兜</span>确诊重疾：一次性赔 100 万</div>
+      <div class="scn-d">128 种重疾（含白血病、重症手足口病、严重川崎病等 15 种高发少儿疾病），确诊即一次性赔 <b>100% 保额 = 100 万</b>，赔付后合同终止。注意：麦兜兜只保重疾，<b>不额外多赔</b>少儿特疾，也无轻症 / 中症 / 多次给付。</div>
+      <div class="tip">覆盖区间：0–30 岁（满 30 岁合同到期）。与青云卫叠加时，这期间首次重疾合计可赔 <b>130 万</b>（麦兜兜 100 万 + 青云卫 30 万）。</div>
+    </div>
+
+    <div class="scn">
+      <div class="scn-h"><span class="lab">麦兜兜</span>身故（方案二）：18 岁前赔保费 / 18 岁后赔 100 万</div>
+      <div class="scn-d">方案二身故责任：被保人 <b>18 岁前</b>身故，赔<b>已交保费</b>；<b>18 岁后</b>身故，赔 <b>100 万保额</b>。重疾与身故仅给付一项、以一次为限。</div>
+      <div class="dim">注：您给的 545 / 439 对应方案二（含身故）。若实为方案一，则 18 岁后身故仅赔已交保费，赔付场景不同，请确认。</div>
+    </div>
+
+    <div class="scn">
+      <div class="scn-h"><span class="lab">青云卫</span>少儿重疾 + 关爱金（0–18 岁确诊）</div>
+      <div class="scn-d">30 万保额 · 保终身 · 不含身故 · 其他责任全加满。以 0 岁投保、第 3 个保单年度确诊为例：</div>
+      <div class="rows">
+        <div><span>首次重大疾病保险金（137种）</span><b>30 万</b></div>
+        <div><span>少儿特定疾病关爱金（20种 · 120%）</span><b>36 万</b></div>
+        <div><span>首次重疾增长保险金（18岁前 6%×3年）</span><b>5.4 万</b></div>
+        <div><span>疾病关爱金·重疾（60岁前 · 100%）</span><b>30 万</b></div>
+        <div class="sum"><span>单次重疾合计（最高）</span><b>101.4 万</b></div>
+      </div>
+      <div class="dim">若属白血病（即少儿特疾）且需骨髓移植：再 + 白血病骨髓移植 30 万 + 移植医疗津贴（每月 2%、累计 ≤48% = 14.4万），合计可破 145 万。</div>
+    </div>
+
+    <div class="scn">
+      <div class="scn-h"><span class="lab">青云卫</span>恶性肿瘤-重度多次（含成年后）</div>
+      <div class="scn-d">「恶性肿瘤-重度关爱保险金」最多 5 次：第 1 次 120%、第 2–5 次各 100%（间隔 180天/3年，含新发、复发、持续、转移）。叠加首次重疾：</div>
+      <div class="rows">
+        <div><span>首次重大疾病保险金</span><b>30 万</b></div>
+        <div><span>第1次恶性肿瘤关爱（120%）</span><b>36 万</b></div>
+        <div><span>第2–5次恶性肿瘤关爱（各 100% ×4）</span><b>120 万</b></div>
+        <div class="sum"><span>癌症全程合计（最高）</span><b>186 万</b></div>
+      </div>
+    </div>
+
+    <div class="scn">
+      <div class="scn-h"><span class="lab">青云卫</span>不同种重疾多次（重疾多次给付）</div>
+      <div class="scn-d">「重大疾病多次给付保险金」：不同种重疾、间隔期≥1年，第 2/3/4 次赔 130% / 150% / 170%。</div>
+      <div class="rows">
+        <div><span>首次重大疾病保险金</span><b>30 万</b></div>
+        <div><span>第2次重疾（130%）</span><b>39 万</b></div>
+        <div><span>第3次重疾（150%）</span><b>45 万</b></div>
+        <div><span>第4次重疾（170%）</span><b>51 万</b></div>
+        <div class="sum"><span>4 次不同重疾合计（最高）</span><b>165 万</b></div>
+      </div>
+    </div>
+
+    <div class="scn">
+      <div class="scn-h"><span class="lab">青云卫</span>轻症 / 中症（重疾前或后非同组）</div>
+      <div class="scn-d">轻症 51种 ×30% = <b>9 万/次</b>（最多 5 次 = 45 万）；中症 30种 ×60% = <b>18 万/次</b>（最多 2 次 = 36 万）。首次重疾后，非同组的轻症、中症赔付责任继续有效，且确诊即豁免后续保费。另有重症监护病房补贴（基本保额×0.1%×天数，年上限 50 天）。</div>
+      <div class="tip">不含身故：本险未选身故责任，身故不赔保额——身故兜底交给现金池。另：首次重疾给付后，本险现金价值降为零。</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">3</span>现金池 · 存一笔能长大的钱</div>
+    <div class="card o">
+      <div class="nm">恒鑫世家臻选版（分红增额寿）</div>
+      <div class="pr"><span data-m="4,575" data-f="4,239">4,575</span><span class="small"> /年</span></div>
+      <div class="ln">交 20 年 · 本金共 <b><span data-m="9.15 万" data-f="8.478 万">9.15 万</span></b> · 基本保额 30 万</div>
+    </div>
+    <div class="card o">
+      <div class="nm">华泰人寿华瑞金生 2026（分红增额寿）</div>
+      <div class="pr">10,000<span class="small"> /年</span></div>
+      <div class="ln">交 10 年 · 本金共 <b>10 万</b>（男宝 / 女宝同）</div>
+    </div>
+    <div class="note">现金池本金合计 <b><span data-m="19.15 万" data-f="18.478 万">19.15 万</span></b>（<span id="babyLabel4">男宝</span>）。年缴节奏：前 10 年与重疾叠加约 <b><span data-m="14,575" data-f="14,239">14,575</span></b> 元/年；第 11–20 年约 <b><span data-m="4,575" data-f="4,239">4,575</span></b> 元/年；20 年后现金池停止投入，青云卫按所选交费年期（20 或 30 年）继续交。两笔的现金价值随年龄复利滚存（见第④⑤节）。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">4</span>一张图 · 现金池合计（两笔相加）</div>
+    <div class="tip">横轴是年龄，纵轴是金额（万元）。灰色是累计保费，绿线是现金价值，紫线是身故金。点「男宝 / 女宝」看各自曲线。</div>
+    <svg viewBox="0 0 720 460" style="width:100%;height:auto;display:block" preserveAspectRatio="xMidYMid meet">
+      <line x1="54" y1="418.0" x2="702" y2="418.0" stroke="#eef1f5" stroke-width="1"/>
+      <text x="46" y="422.0" style="text-anchor:end;font-size:11px;fill:#9aa3af">0</text>
+      <line x1="54" y1="319.0" x2="702" y2="319.0" stroke="#eef1f5" stroke-width="1"/>
+      <text x="46" y="323.0" style="text-anchor:end;font-size:11px;fill:#9aa3af">100万</text>
+      <line x1="54" y1="220.0" x2="702" y2="220.0" stroke="#eef1f5" stroke-width="1"/>
+      <text x="46" y="224.0" style="text-anchor:end;font-size:11px;fill:#9aa3af">200万</text>
+      <line x1="54" y1="121.0" x2="702" y2="121.0" stroke="#eef1f5" stroke-width="1"/>
+      <text x="46" y="125.0" style="text-anchor:end;font-size:11px;fill:#9aa3af">300万</text>
+      <line x1="54" y1="22.0" x2="702" y2="22.0" stroke="#eef1f5" stroke-width="1"/>
+      <text x="46" y="26.0" style="text-anchor:end;font-size:11px;fill:#9aa3af">400万</text>
+      <text x="54.0" y="446.0" style="text-anchor:middle;font-size:11px;fill:#9aa3af">0</text>
+      <text x="177.4" y="446.0" style="text-anchor:middle;font-size:11px;fill:#9aa3af">20</text>
+      <text x="300.9" y="446.0" style="text-anchor:middle;font-size:11px;fill:#9aa3af">40</text>
+      <text x="424.3" y="446.0" style="text-anchor:middle;font-size:11px;fill:#9aa3af">60</text>
+      <text x="547.7" y="446.0" style="text-anchor:middle;font-size:11px;fill:#9aa3af">80</text>
+      <text x="671.1" y="446.0" style="text-anchor:middle;font-size:11px;fill:#9aa3af">100</text>
+      <text x="702.0" y="446.0" style="text-anchor:middle;font-size:11px;fill:#9aa3af">105</text>
+      <g id="chartM">
+      <polyline points="60.2,416.6 66.3,415.1 72.5,413.7 78.7,412.2 84.9,410.8 91.0,409.3 97.2,407.9 103.4,406.5 109.5,405.0 115.7,403.6 121.9,403.1 128.1,402.7 134.2,402.2 140.4,401.8 146.6,401.3 152.7,400.9 158.9,400.4 165.1,399.9 171.3,399.5 177.4,399.0 183.6,399.0 189.8,399.0 195.9,399.0 202.1,399.0 208.3,399.0 214.5,399.0 220.6,399.0 226.8,399.0 233.0,399.0 239.1,399.0 245.3,399.0 251.5,399.0 257.7,399.0 263.8,399.0 270.0,399.0 276.2,399.0 282.3,399.0 288.5,399.0 294.7,399.0 300.9,399.0 307.0,399.0 313.2,399.0 319.4,399.0 325.5,399.0 331.7,399.0 337.9,399.0 344.1,399.0 350.2,399.0 356.4,399.0 362.6,399.0 368.7,399.0 374.9,399.0 381.1,399.0 387.3,399.0 393.4,399.0 399.6,399.0 405.8,399.0 411.9,399.0 418.1,399.0 424.3,399.0 430.5,399.0 436.6,399.0 442.8,399.0 449.0,399.0 455.1,399.0 461.3,399.0 467.5,399.0 473.7,399.0 479.8,399.0 486.0,399.0 492.2,399.0 498.3,399.0 504.5,399.0 510.7,399.0 516.9,399.0 523.0,399.0 529.2,399.0 535.4,399.0 541.5,399.0 547.7,399.0 553.9,399.0 560.1,399.0 566.2,399.0 572.4,399.0 578.6,399.0 584.7,399.0 590.9,399.0 597.1,399.0 603.3,399.0 609.4,399.0 615.6,399.0 621.8,399.0 627.9,399.0 634.1,399.0 640.3,399.0 646.5,399.0 652.6,399.0 658.8,399.0 665.0,399.0 671.1,399.0 677.3,399.0 683.5,399.0 689.7,399.0 695.8,399.0 702.0,399.0" fill="none" stroke="#b9c0c9" stroke-width="2" stroke-dasharray="6 5"/>
+      <polyline points="60.2,417.9 66.3,417.7 72.5,417.4 78.7,417.0 84.9,416.5 91.0,416.0 97.2,415.5 103.4,413.2 109.5,410.1 115.7,406.3 121.9,405.8 128.1,405.4 134.2,404.9 140.4,404.4 146.6,403.8 152.7,403.3 158.9,402.7 165.1,402.1 171.3,401.5 177.4,400.9 183.6,400.5 189.8,400.1 195.9,399.7 202.1,399.3 208.3,398.9 214.5,398.5 220.6,398.0 226.8,397.6 233.0,397.1 239.1,396.7 245.3,396.2 251.5,395.7 257.7,395.2 263.8,394.7 270.0,394.1 276.2,393.6 282.3,393.0 288.5,392.5 294.7,391.9 300.9,391.3 307.0,390.7 313.2,390.1 319.4,389.4 325.5,388.8 331.7,388.1 337.9,387.4 344.1,386.7 350.2,386.0 356.4,385.2 362.6,384.5 368.7,383.7 374.9,382.9 381.1,382.1 387.3,381.3 393.4,380.5 399.6,379.6 405.8,378.7 411.9,377.8 418.1,376.9 424.3,375.9 430.5,375.2 436.6,374.5 442.8,373.8 449.0,373.1 455.1,372.4 461.3,371.7 467.5,370.9 473.7,370.2 479.8,369.4 486.0,368.6 492.2,367.8 498.3,367.1 504.5,366.3 510.7,365.5 516.9,364.7 523.0,363.9 529.2,363.1 535.4,362.2 541.5,361.4 547.7,360.6 553.9,359.8 560.1,359.0 566.2,358.2 572.4,357.3 578.6,356.5 584.7,355.7 590.9,354.9 597.1,354.0 603.3,353.2 609.4,352.4 615.6,351.5 621.8,350.7 627.9,349.8 634.1,349.0 640.3,348.1 646.5,347.3 652.6,346.4 658.8,345.5 665.0,344.6 671.1,343.6 677.3,342.7 683.5,341.7 689.7,340.6 695.8,339.5 702.0,338.2" fill="none" stroke="#86c98a" stroke-width="2" stroke-dasharray="5 4"/>
+      <polyline points="60.2,417.9 66.3,417.7 72.5,417.4 78.7,416.9 84.9,416.4 91.0,415.9 97.2,415.3 103.4,412.8 109.5,409.5 115.7,405.4 121.9,404.7 128.1,404.0 134.2,403.3 140.4,402.6 146.6,401.8 152.7,401.0 158.9,400.1 165.1,399.2 171.3,398.3 177.4,397.3 183.6,396.6 189.8,395.9 195.9,395.1 202.1,394.3 208.3,393.4 214.5,392.6 220.6,391.7 226.8,390.7 233.0,389.8 239.1,388.8 245.3,387.8 251.5,386.7 257.7,385.6 263.8,384.4 270.0,383.3 276.2,382.0 282.3,380.8 288.5,379.5 294.7,378.1 300.9,376.7 307.0,375.2 313.2,373.7 319.4,372.2 325.5,370.5 331.7,368.9 337.9,367.2 344.1,365.4 350.2,363.5 356.4,361.6 362.6,359.6 368.7,357.6 374.9,355.5 381.1,353.3 387.3,351.0 393.4,348.7 399.6,346.2 405.8,343.7 411.9,341.1 418.1,338.4 424.3,335.7 430.5,333.2 436.6,330.7 442.8,328.1 449.0,325.5 455.1,322.7 461.3,319.9 467.5,317.0 473.7,314.0 479.8,310.9 486.0,307.8 492.2,304.5 498.3,301.2 504.5,297.8 510.7,294.3 516.9,290.6 523.0,286.9 529.2,283.1 535.4,279.2 541.5,275.1 547.7,271.0 553.9,266.8 560.1,262.4 566.2,257.9 572.4,253.3 578.6,248.6 584.7,243.7 590.9,238.7 597.1,233.5 603.3,228.2 609.4,222.7 615.6,217.0 621.8,211.1 627.9,205.0 634.1,198.7 640.3,192.2 646.5,185.4 652.6,178.4 658.8,171.1 665.0,163.4 671.1,155.4 677.3,147.0 683.5,138.1 689.7,128.8 695.8,118.9 702.0,108.3" fill="none" stroke="#1f9d55" stroke-width="3"/>
+      <polyline points="60.2,416.6 66.3,415.1 72.5,413.6 78.7,412.2 84.9,410.7 91.0,409.3 97.2,407.8 103.4,406.3 109.5,404.8 115.7,403.3 121.9,402.8 128.1,402.2 134.2,401.5 140.4,400.8 146.6,400.0 152.7,399.3 158.9,398.6 165.1,374.5 171.3,369.5 177.4,369.2 183.6,368.9 189.8,368.5 195.9,368.2 202.1,367.9 208.3,367.5 214.5,367.1 220.6,366.8 226.8,366.4 233.0,366.0 239.1,365.6 245.3,365.2 251.5,364.8 257.7,364.4 263.8,364.0 270.0,363.5 276.2,363.1 282.3,362.6 288.5,362.2 294.7,361.5 300.9,360.8 307.0,360.0 313.2,359.2 319.4,358.4 325.5,357.6 331.7,356.7 337.9,355.8 344.1,355.0 350.2,354.1 356.4,353.1 362.6,352.2 368.7,351.2 374.9,350.2 381.1,349.2 387.3,348.2 393.4,347.2 399.6,346.1 405.8,345.0 411.9,343.9 418.1,342.7 424.3,341.5 430.5,340.3 436.6,339.1 442.8,337.8 449.0,336.5 455.1,335.2 461.3,333.8 467.5,332.4 473.7,330.9 479.8,329.5 486.0,328.0 492.2,326.4 498.3,324.8 504.5,323.2 510.7,321.5 516.9,319.8 523.0,318.0 529.2,316.2 535.4,314.3 541.5,312.4 547.7,310.4 553.9,308.3 560.1,306.2 566.2,304.0 572.4,301.8 578.6,299.5 584.7,297.0 590.9,294.6 597.1,292.0 603.3,289.3 609.4,286.5 615.6,283.6 621.8,280.6 627.9,277.5 634.1,274.2 640.3,270.8 646.5,267.3 652.6,263.5 658.8,259.6 665.0,255.5 671.1,251.1 677.3,246.5 683.5,241.6 689.7,236.5 695.8,231.0 702.0,225.3" fill="none" stroke="#9b6dd6" stroke-width="2.4" stroke-dasharray="7 4"/>
+      </g>
+      <g id="chartF" style="display:none">
+      <polyline points="60.2,416.6 66.3,415.2 72.5,413.8 78.7,412.4 84.9,411.0 91.0,409.5 97.2,408.1 103.4,406.7 109.5,405.3 115.7,403.9 121.9,403.5 128.1,403.1 134.2,402.6 140.4,402.2 146.6,401.8 152.7,401.4 158.9,401.0 165.1,400.5 171.3,400.1 177.4,399.7 183.6,399.7 189.8,399.7 195.9,399.7 202.1,399.7 208.3,399.7 214.5,399.7 220.6,399.7 226.8,399.7 233.0,399.7 239.1,399.7 245.3,399.7 251.5,399.7 257.7,399.7 263.8,399.7 270.0,399.7 276.2,399.7 282.3,399.7 288.5,399.7 294.7,399.7 300.9,399.7 307.0,399.7 313.2,399.7 319.4,399.7 325.5,399.7 331.7,399.7 337.9,399.7 344.1,399.7 350.2,399.7 356.4,399.7 362.6,399.7 368.7,399.7 374.9,399.7 381.1,399.7 387.3,399.7 393.4,399.7 399.6,399.7 405.8,399.7 411.9,399.7 418.1,399.7 424.3,399.7 430.5,399.7 436.6,399.7 442.8,399.7 449.0,399.7 455.1,399.7 461.3,399.7 467.5,399.7 473.7,399.7 479.8,399.7 486.0,399.7 492.2,399.7 498.3,399.7 504.5,399.7 510.7,399.7 516.9,399.7 523.0,399.7 529.2,399.7 535.4,399.7 541.5,399.7 547.7,399.7 553.9,399.7 560.1,399.7 566.2,399.7 572.4,399.7 578.6,399.7 584.7,399.7 590.9,399.7 597.1,399.7 603.3,399.7 609.4,399.7 615.6,399.7 621.8,399.7 627.9,399.7 634.1,399.7 640.3,399.7 646.5,399.7 652.6,399.7 658.8,399.7 665.0,399.7 671.1,399.7 677.3,399.7 683.5,399.7 689.7,399.7 695.8,399.7 702.0,399.7" fill="none" stroke="#b9c0c9" stroke-width="2" stroke-dasharray="6 5"/>
+      <polyline points="60.2,417.9 66.3,417.7 72.5,417.5 78.7,417.1 84.9,416.6 91.0,416.2 97.2,415.7 103.4,413.4 109.5,410.3 115.7,406.5 121.9,406.0 128.1,405.6 134.2,405.1 140.4,404.6 146.6,404.1 152.7,403.6 158.9,403.1 165.1,402.5 171.3,401.9 177.4,401.3 183.6,401.0 189.8,400.6 195.9,400.2 202.1,399.8 208.3,399.4 214.5,399.0 220.6,398.6 226.8,398.1 233.0,397.7 239.1,397.2 245.3,396.8 251.5,396.3 257.7,395.8 263.8,395.3 270.0,394.8 276.2,394.3 282.3,393.7 288.5,393.2 294.7,392.6 300.9,392.0 307.0,391.4 313.2,390.8 319.4,390.2 325.5,389.6 331.7,388.9 337.9,388.2 344.1,387.6 350.2,386.9 356.4,386.1 362.6,385.4 368.7,384.6 374.9,383.9 381.1,383.1 387.3,382.3 393.4,381.4 399.6,380.6 405.8,379.7 411.9,378.8 418.1,377.9 424.3,376.9 430.5,376.2 436.6,375.5 442.8,374.8 449.0,374.1 455.1,373.3 461.3,372.6 467.5,371.8 473.7,371.1 479.8,370.3 486.0,369.5 492.2,368.7 498.3,367.9 504.5,367.1 510.7,366.2 516.9,365.4 523.0,364.6 529.2,363.7 535.4,362.9 541.5,362.0 547.7,361.2 553.9,360.3 560.1,359.5 566.2,358.6 572.4,357.8 578.6,356.9 584.7,356.0 590.9,355.2 597.1,354.3 603.3,353.4 609.4,352.6 615.6,351.7 621.8,350.8 627.9,350.0 634.1,349.1 640.3,348.2 646.5,347.3 652.6,346.4 658.8,345.5 665.0,344.6 671.1,343.6 677.3,342.7 683.5,341.6 689.7,340.6 695.8,339.4 702.0,338.2" fill="none" stroke="#86c98a" stroke-width="2" stroke-dasharray="5 4"/>
+      <polyline points="60.2,417.9 66.3,417.7 72.5,417.4 78.7,417.0 84.9,416.5 91.0,416.1 97.2,415.5 103.4,413.0 109.5,409.7 115.7,405.6 121.9,404.9 128.1,404.3 134.2,403.6 140.4,402.9 146.6,402.2 152.7,401.4 158.9,400.6 165.1,399.7 171.3,398.9 177.4,397.9 183.6,397.2 189.8,396.5 195.9,395.7 202.1,395.0 208.3,394.2 214.5,393.3 220.6,392.5 226.8,391.6 233.0,390.6 239.1,389.7 245.3,388.7 251.5,387.6 257.7,386.6 263.8,385.5 270.0,384.3 276.2,383.1 282.3,381.9 288.5,380.6 294.7,379.3 300.9,378.0 307.0,376.5 313.2,375.1 319.4,373.6 325.5,372.0 331.7,370.4 337.9,368.7 344.1,367.0 350.2,365.2 356.4,363.3 362.6,361.4 368.7,359.4 374.9,357.4 381.1,355.2 387.3,353.0 393.4,350.7 399.6,348.4 405.8,345.9 411.9,343.4 418.1,340.8 424.3,338.0 430.5,335.6 436.6,333.2 442.8,330.6 449.0,328.0 455.1,325.3 461.3,322.5 467.5,319.6 473.7,316.7 479.8,313.7 486.0,310.5 492.2,307.3 498.3,304.0 504.5,300.6 510.7,297.2 516.9,293.6 523.0,289.9 529.2,286.1 535.4,282.2 541.5,278.2 547.7,274.2 553.9,270.0 560.1,265.6 566.2,261.2 572.4,256.7 578.6,252.0 584.7,247.2 590.9,242.2 597.1,237.2 603.3,231.9 609.4,226.5 615.6,221.0 621.8,215.3 627.9,209.3 634.1,203.2 640.3,196.9 646.5,190.3 652.6,183.5 658.8,176.4 665.0,169.0 671.1,161.2 677.3,153.1 683.5,144.6 689.7,135.6 695.8,126.0 702.0,115.8" fill="none" stroke="#1f9d55" stroke-width="3"/>
+      <polyline points="60.2,416.6 66.3,415.2 72.5,413.8 78.7,412.3 84.9,410.9 91.0,409.5 97.2,408.0 103.4,406.6 109.5,405.1 115.7,403.7 121.9,403.2 128.1,402.6 134.2,401.9 140.4,401.3 146.6,400.6 152.7,399.9 158.9,399.2 165.1,374.6 171.3,369.6 177.4,369.3 183.6,369.0 189.8,368.6 195.9,368.3 202.1,368.0 208.3,367.6 214.5,367.3 220.6,366.9 226.8,366.5 233.0,366.2 239.1,365.8 245.3,365.4 251.5,365.0 257.7,364.6 263.8,364.2 270.0,363.8 276.2,363.3 282.3,362.9 288.5,362.5 294.7,361.8 300.9,361.1 307.0,360.3 313.2,359.5 319.4,358.7 325.5,357.9 331.7,357.1 337.9,356.3 344.1,355.4 350.2,354.5 356.4,353.6 362.6,352.7 368.7,351.8 374.9,350.8 381.1,349.9 387.3,348.9 393.4,347.8 399.6,346.8 405.8,345.7 411.9,344.6 418.1,343.5 424.3,342.4 430.5,341.2 436.6,340.0 442.8,338.8 449.0,337.5 455.1,336.2 461.3,334.9 467.5,333.6 473.7,332.2 479.8,330.8 486.0,329.3 492.2,327.8 498.3,326.3 504.5,324.7 510.7,323.1 516.9,321.5 523.0,319.8 529.2,318.0 535.4,316.2 541.5,314.4 547.7,312.5 553.9,310.5 560.1,308.5 566.2,306.5 572.4,304.3 578.6,302.1 584.7,299.9 590.9,297.5 597.1,295.1 603.3,292.6 609.4,290.0 615.6,287.3 621.8,284.5 627.9,281.6 634.1,278.5 640.3,275.4 646.5,272.0 652.6,268.5 658.8,264.9 665.0,261.0 671.1,257.0 677.3,252.7 683.5,248.1 689.7,243.3 695.8,238.2 702.0,232.7" fill="none" stroke="#9b6dd6" stroke-width="2.4" stroke-dasharray="7 4"/>
+      </g>
+    </svg>
+    <div class="legend">
+      <span><i style="border-top-color:#b9c0c9;border-top-style:dashed"></i>累计保费（投进去的钱）</span>
+      <span><i style="border-top-color:#86c98a;border-top-style:dashed"></i>保证现金价值（合同底）</span>
+      <span><i style="border-top-color:#1f9d55"></i>现金价值（分红后预期）</span>
+      <span><i style="border-top-color:#9b6dd6;border-top-style:dashed"></i>身故保险金（分红后预期）</span>
+    </div>
+    <div class="note">灰色那条是您投进去的保费，约 <b>19.15 万</b>（男）/ <b>18.478 万</b>（女）、20 岁封顶，是一条平线——这是小基数。绿色实线是现金价值（分红后），靠分红复利一路长大：60 岁约 <b>83 万</b> → 80 岁约 <b>148 万</b> → 105 岁约 <b>313 万</b>（男，女宝 105 岁约 <b>305 万</b>）。浅绿虚线是「保证」写进合同的底（不分红）；深绿与浅绿之间的区域就是分红可能带来的额外增值（不保证）。紫色虚线是身故才赔给受益人的钱。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">5</span>现金池 · 每 5 年值多少（退保看这里）</div>
+    <div class="note">单位：万元（分红后 / 预期演示）。每家展示 <b>两个数字</b>：<span class="cv">绿 = 退保现金价值</span>（活着退保能拿回），<span class="db">紫 = 身故保险金</span>（只有身故才赔给受益人）——<b>两者不同，别混淆</b>。保证现金价值（合同底，不分红）见第④节浅绿虚线。</div>
+    <div class="legend">
+      <span><i style="border-top-color:#1f9d55"></i>退保现金价值（活着拿回）</span>
+      <span><i style="border-top-color:#9b6dd6;border-top-style:dashed"></i>身故保险金（身故才赔）</span>
+    </div>
+    <table>
+      <tr><th>年龄</th><th>恒鑫世家臻选版<br>退保 / 身故</th><th>华泰华瑞金生2026<br>退保 / 身故</th></tr>
+    <tr><td>10岁</td>
+      <td><span class="cv" data-m="2.29万" data-f="2.08万">2.29万</span><span class="u">退</span><br><span class="db" data-m="4.83万" data-f="4.46万">4.83万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="10.47万" data-f="10.47万">10.47万</span><span class="u">退</span><br><span class="db" data-m="10.00万" data-f="10.00万">10.00万</span><span class="u">身</span></td></tr>
+    <tr><td>15岁</td>
+      <td><span class="cv" data-m="4.24万" data-f="3.87万">4.24万</span><span class="u">退</span><br><span class="db" data-m="7.47万" data-f="6.89万">7.47万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="12.13万" data-f="12.13万">12.13万</span><span class="u">退</span><br><span class="db" data-m="10.68万" data-f="10.68万">10.68万</span><span class="u">身</span></td></tr>
+    <tr><td>20岁</td>
+      <td><span class="cv" data-m="6.82万" data-f="6.23万">6.82万</span><span class="u">退</span><br><span class="db" data-m="33.28万" data-f="33.19万">33.28万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="14.04万" data-f="14.04万">14.04万</span><span class="u">退</span><br><span class="db" data-m="16.00万" data-f="16.00万">16.00万</span><span class="u">身</span></td></tr>
+    <tr><td>25岁</td>
+      <td><span class="cv" data-m="8.55万" data-f="7.83万">8.55万</span><span class="u">退</span><br><span class="db" data-m="35.01万" data-f="34.89万">35.01万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="16.25万" data-f="16.25万">16.25万</span><span class="u">退</span><br><span class="db" data-m="16.00万" data-f="16.00万">16.00万</span><span class="u">身</span></td></tr>
+    <tr><td>30岁</td>
+      <td><span class="cv" data-m="10.69万" data-f="9.80万">10.69万</span><span class="u">退</span><br><span class="db" data-m="36.91万" data-f="36.74万">36.91万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="18.82万" data-f="18.82万">18.82万</span><span class="u">退</span><br><span class="db" data-m="16.00万" data-f="16.00万">16.00万</span><span class="u">身</span></td></tr>
+    <tr><td>35岁</td>
+      <td><span class="cv" data-m="13.31万" data-f="12.23万">13.31万</span><span class="u">退</span><br><span class="db" data-m="39.01万" data-f="38.77万">39.01万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="21.78万" data-f="21.79万">21.78万</span><span class="u">退</span><br><span class="db" data-m="16.00万" data-f="16.00万">16.00万</span><span class="u">身</span></td></tr>
+    <tr><td>40岁</td>
+      <td><span class="cv" data-m="16.51万" data-f="15.22万">16.51万</span><span class="u">退</span><br><span class="db" data-m="41.35万" data-f="41.03万">41.35万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="25.22万" data-f="25.23万">25.22万</span><span class="u">退</span><br><span class="db" data-m="16.47万" data-f="16.47万">16.47万</span><span class="u">身</span></td></tr>
+    <tr><td>45岁</td>
+      <td><span class="cv" data-m="20.41万" data-f="18.88万">20.41万</span><span class="u">退</span><br><span class="db" data-m="43.95万" data-f="43.53万">43.95万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="29.20万" data-f="29.21万">29.20万</span><span class="u">退</span><br><span class="db" data-m="17.96万" data-f="17.97万">17.96万</span><span class="u">身</span></td></tr>
+    <tr><td>50岁</td>
+      <td><span class="cv" data-m="25.15万" data-f="23.34万">25.15万</span><span class="u">退</span><br><span class="db" data-m="46.88万" data-f="46.34万">46.88万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="33.81万" data-f="33.82万">33.81万</span><span class="u">退</span><br><span class="db" data-m="19.59万" data-f="19.60万">19.59万</span><span class="u">身</span></td></tr>
+    <tr><td>55岁</td>
+      <td><span class="cv" data-m="30.89万" data-f="28.79万">30.89万</span><span class="u">退</span><br><span class="db" data-m="50.20万" data-f="49.50万">50.20万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="39.15万" data-f="39.16万">39.15万</span><span class="u">退</span><br><span class="db" data-m="21.36万" data-f="21.37万">21.36万</span><span class="u">身</span></td></tr>
+    <tr class="hi"><td>60岁</td>
+      <td><span class="cv" data-m="37.84万" data-f="35.42万">37.84万</span><span class="u">退</span><br><span class="db" data-m="53.96万" data-f="53.09万">53.96万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="45.33万" data-f="45.34万">45.33万</span><span class="u">退</span><br><span class="db" data-m="23.30万" data-f="23.31万">23.30万</span><span class="u">身</span></td></tr>
+    <tr><td>65岁</td>
+      <td><span class="cv" data-m="43.76万" data-f="41.15万">43.76万</span><span class="u">退</span><br><span class="db" data-m="58.28万" data-f="57.18万">58.28万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="52.49万" data-f="52.50万">52.49万</span><span class="u">退</span><br><span class="db" data-m="25.41万" data-f="25.42万">25.41万</span><span class="u">身</span></td></tr>
+    <tr><td>70岁</td>
+      <td><span class="cv" data-m="50.56万" data-f="47.75万">50.56万</span><span class="u">退</span><br><span class="db" data-m="63.24万" data-f="61.87万">63.24万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="60.77万" data-f="60.79万">60.77万</span><span class="u">退</span><br><span class="db" data-m="27.71万" data-f="27.72万">27.71万</span><span class="u">身</span></td></tr>
+    <tr><td>75岁</td>
+      <td><span class="cv" data-m="58.29万" data-f="55.30万">58.29万</span><span class="u">退</span><br><span class="db" data-m="69.00万" data-f="67.28万">69.00万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="70.37万" data-f="70.39万">70.37万</span><span class="u">退</span><br><span class="db" data-m="30.22万" data-f="30.23万">30.22万</span><span class="u">身</span></td></tr>
+    <tr class="hi"><td>80岁</td>
+      <td><span class="cv" data-m="67.00万" data-f="63.80万">67.00万</span><span class="u">退</span><br><span class="db" data-m="75.75万" data-f="73.60万">75.75万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="81.48万" data-f="81.50万">81.48万</span><span class="u">退</span><br><span class="db" data-m="32.96万" data-f="32.97万">32.96万</span><span class="u">身</span></td></tr>
+    <tr><td>85岁</td>
+      <td><span class="cv" data-m="76.79万" data-f="73.32万">76.79万</span><span class="u">退</span><br><span class="db" data-m="83.80万" data-f="81.06万">83.80万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="94.34万" data-f="94.36万">94.34万</span><span class="u">退</span><br><span class="db" data-m="35.95万" data-f="35.96万">35.95万</span><span class="u">身</span></td></tr>
+    <tr><td>90岁</td>
+      <td><span class="cv" data-m="88.07万" data-f="84.13万">88.07万</span><span class="u">退</span><br><span class="db" data-m="93.60万" data-f="90.07万">93.60万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="109.23万" data-f="109.26万">109.23万</span><span class="u">退</span><br><span class="db" data-m="39.20万" data-f="39.22万">39.20万</span><span class="u">身</span></td></tr>
+    <tr><td>95岁</td>
+      <td><span class="cv" data-m="101.59万" data-f="96.85万">101.59万</span><span class="u">退</span><br><span class="db" data-m="105.90万" data-f="101.31万">105.90万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="126.47万" data-f="126.50万">126.47万</span><span class="u">退</span><br><span class="db" data-m="42.75万" data-f="42.77万">42.75万</span><span class="u">身</span></td></tr>
+    <tr><td>100岁</td>
+      <td><span class="cv" data-m="118.86万" data-f="112.90万">118.86万</span><span class="u">退</span><br><span class="db" data-m="121.97万" data-f="116.02万">121.97万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="146.43万" data-f="146.47万">146.43万</span><span class="u">退</span><br><span class="db" data-m="46.63万" data-f="46.65万">46.63万</span><span class="u">身</span></td></tr>
+    <tr><td>105岁</td>
+      <td><span class="cv" data-m="143.28万" data-f="135.71万">143.28万</span><span class="u">退</span><br><span class="db" data-m="143.83万" data-f="136.26万">143.83万</span><span class="u">身</span></td>
+      <td><span class="cv" data-m="169.53万" data-f="169.58万">169.53万</span><span class="u">退</span><br><span class="db" data-m="50.85万" data-f="50.87万">50.85万</span><span class="u">身</span></td></tr>
+    </table>
+    <div class="tip"><b>绿字（退保现金价值）</b>才是您日常能调度、可分批取的钱；<b>紫字（身故保险金）</b>只有人不在了才赔给受益人，平时拿不到。两种用法您自己定：① <b>一笔退（全额退保）</b>拿走绿字整列、合同结束；② <b>分批退（减保取现）</b>每年取一部分，剩余继续复利长大。</div>
+    <div class="dim">表中退保 / 身故为分红后（预期）演示，分红非保证；保证现金价值（合同底）与精确身故条款见正式建议书。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">6</span>几个要点</div>
+    <ul class="pts">
+      <li><b>两份重疾怎么分工</b>：青云卫（30 万终身、不含身故）打底；麦兜兜（100 万定期、保至 30 岁、方案二含身故）做高保额加保。0–30 岁重疾合计 130 万，30 岁后麦兜兜到期、只剩青云卫 30 万。麦兜兜到期有断层，孩子成年后需自补成人重疾。</li>
+      <li><b>现金价值有两个数</b>：合同「保证」的最低值，和加上分红后「预期」大概能到的值。</li>
+      <li><b>取现会减保额</b>：退保 / 减保拿出现金价值，身故保额同步减少，二者互斥。现金价值才是日常可调度部分。</li>
+      <li><b>未成年身故有法定上限</b>：10 岁前 20 万、10–18 岁 50 万；成年后由现金池的身价托底。</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">7</span>医疗险 · 单独一页</div>
+    <a class="entry" href="baby-medical-mobile.html">查看 0 岁宝宝医疗险方案（0 免赔 · 两个选择）→</a>
+    <div class="note">重疾 + 现金池在本页讲完；医疗险（报销型）逻辑不同，单开一页，避免混在一起增加选择难度。点上面进入。</div>
+  </div>
+
+  <div class="foot">
+    <div class="foot-t">您的保险保障顾问 · 苏茗</div>
+    <div class="foot-s">明亚保险经纪 | 电话 13500007815</div>
+    <div class="foot-s">执业证号 26050044060580062024001846</div>
+    <div class="foot-d">本方案为中性讲解，产品责任、现金价值与身故金以保险合同条款及正式建议书为准。</div>
+  </div>
+</div>
+<script>
+(function(){
+  var baby='M';
+  function setBaby(b){
+    baby=b;
+    document.querySelectorAll('[data-m]').forEach(function(el){
+      el.textContent=(b==='M')?el.getAttribute('data-m'):el.getAttribute('data-f');
+    });
+    document.getElementById('tgM').classList.toggle('on',b==='M');
+    document.getElementById('tgF').classList.toggle('on',b==='F');
+    var name=(b==='M')?'男宝':'女宝';
+    ['babyLabel','babyLabel2','babyLabel3','babyLabel4','babyLabel5'].forEach(function(id){
+      var n=document.getElementById(id); if(n) n.textContent=name;
+    });
+    document.getElementById('chartM').style.display=(b==='M')?'':'none';
+    document.getElementById('chartF').style.display=(b==='F')?'':'none';
+  }
+  document.getElementById('tgM').addEventListener('click',function(){setBaby('M');});
+  document.getElementById('tgF').addEventListener('click',function(){setBaby('F');});
+
+  var steps=document.querySelectorAll('.step');
+  var secs=document.querySelectorAll('.sec');
+  steps.forEach(function(s,i){
+    s.addEventListener('click',function(){
+      if(secs[i]){secs[i].scrollIntoView({behavior:'smooth',block:'start'});}
+      steps.forEach(function(x){x.classList.remove('on');});
+      s.classList.add('on');
+    });
+  });
+  setBaby('M');
+})();
+</script>
+</body>
+</html>
